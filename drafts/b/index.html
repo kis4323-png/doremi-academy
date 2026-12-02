@@ -1,0 +1,1643 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>도레미영농아카데미 B안</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Poppins:wght@600;700;800&display=swap">
+<style>
+/* B안 · 화이트 + 선명한 그린/옐로 포인트 (Gartenhouse 레퍼런스)
+   레이아웃: 흰 바탕에 각진 블록, 사진 위에 겹쳐 놓은 그린/옐로 박스, 섹션마다 잎사귀 배지와 2줄 제목(둘째 줄 그린). */
+:root {
+  --g: #3aa335; --gd: #17602a; --gl: #e8f4e2; --y: #ffc928; --y-d: #e0a800;
+  --ink: #1b261c; --mut: #5f6b60; --soft: #f4f8f0; --line: #e0e8da; --white: #ffffff;
+  --f-head: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --f-num: 'Poppins', 'Noto Sans KR', sans-serif;
+  --r: 6px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 16px/1.7 var(--f-head); word-break: keep-all; -webkit-font-smoothing: antialiased; }
+body.no-scroll { overflow: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--white); }
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--y); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.mono { font-variant-numeric: tabular-nums; }
+.muted { color: var(--mut); }
+.note { font-size: 13px; color: var(--mut); margin: 14px 0 0; }
+
+/* utility + header */
+.util { background: var(--gd); color: #d9ecd4; font-size: 12.5px; }
+.util-in { display: flex; justify-content: space-between; gap: 16px; padding-block: 7px; }
+.util-r { display: flex; gap: 18px; }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--white); border-bottom: 1px solid var(--line); }
+.top-in { display: flex; align-items: center; gap: 20px; height: 70px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.leaf-badge { width: 38px; height: 38px; flex: none; background: var(--g); color: var(--white); display: grid; place-items: center; border-radius: 4px 14px 4px 14px; }
+.leaf-badge svg { width: 22px; }
+.logo-txt { font-weight: 800; font-size: 18px; letter-spacing: -.03em; line-height: 1.15; display: flex; flex-direction: column; }
+.logo-txt small { font: 600 9.5px var(--f-num); letter-spacing: .16em; color: var(--g); }
+.nav { display: flex; margin-left: auto; }
+.nav a { padding: 24px 12px; text-decoration: none; font-weight: 500; font-size: 15px; color: var(--ink); border-bottom: 3px solid transparent; white-space: nowrap; }
+.nav a:hover, .nav a.on { color: var(--g); border-bottom-color: var(--g); }
+.burger { display: none; margin-left: auto; width: 44px; height: 44px; border: 0; background: var(--gl); border-radius: 4px; flex-direction: column; justify-content: center; align-items: center; gap: 5px; cursor: pointer; }
+.burger span { width: 20px; height: 2px; background: var(--gd); }
+
+/* buttons */
+.btn-g, .btn-y, .btn-w, .btn-line { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: var(--r); font-weight: 700; font-size: 15px; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: .2s; white-space: nowrap; }
+.btn-g { background: var(--g); color: var(--white); }
+.btn-g:hover { background: var(--gd); }
+.btn-y { background: var(--y); color: var(--ink); }
+.btn-y:hover { background: #ffd651; }
+.btn-w { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, .7); }
+.btn-w:hover { background: rgba(255, 255, 255, .12); }
+.btn-line { background: var(--white); border-color: var(--g); color: var(--gd); }
+.btn-line:hover { background: var(--gl); }
+.btn-block { width: 100%; }
+.top-cta { padding: 10px 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; text-decoration: none; font-weight: 700; }
+.btn svg { width: 18px; }
+
+/* placeholders */
+.ph { position: relative; overflow: hidden; background: var(--gl); }
+.ph > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ph-tag { position: absolute; right: 10px; top: 10px; z-index: 2; font-size: 11px; padding: 3px 9px; background: rgba(255, 255, 255, .9); color: var(--gd); border-radius: 3px; font-weight: 500; }
+
+/* hero */
+.hero { position: relative; color: var(--white); padding-block: 96px 0; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; }
+.hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23, 96, 42, .92) 0%, rgba(42, 130, 40, .78) 45%, rgba(58, 163, 53, .25) 100%); }
+.hero-bg .ph-tag { top: auto; bottom: 150px; }
+.hero-in { position: relative; z-index: 2; }
+.hero-logo { display: flex; align-items: center; gap: 18px; }
+.hero-leaf { width: 92px; flex: none; color: var(--white); }
+.hero h1 { margin: 0; font-weight: 900; font-size: clamp(42px, 7vw, 86px); line-height: 1.05; letter-spacing: -.05em; }
+.hero-copy { font-size: clamp(18px, 2vw, 22px); font-weight: 500; line-height: 1.6; margin: 26px 0 30px; max-width: 34em; }
+.hero-copy mark { background: var(--y); color: var(--ink); padding: 0 6px; font-weight: 800; }
+.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-stats { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 80px; }
+.hs { background: var(--white); color: var(--ink); padding: 24px 26px; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+.hs b { font: 800 36px/1.1 var(--f-num); color: var(--gd); letter-spacing: -.02em; }
+.hs b small { font-size: 18px; margin-left: 2px; }
+.hs span { color: var(--mut); font-size: 14px; }
+.hs-g { background: var(--g); border: 0; }
+.hs-g b, .hs-g span { color: var(--white); }
+.hs-y { background: var(--y); border: 0; }
+.hs-y b { color: var(--ink); }
+.hs-y span { color: #4a3c00; }
+
+/* section scaffolding */
+.sec { padding-block: 100px; }
+.sec-soft { background: var(--soft); }
+.sec-mark { width: 30px; height: 30px; background: var(--g); border-radius: 3px 12px 3px 12px; margin-bottom: 18px; position: relative; }
+.sec-mark::after { content: ""; position: absolute; inset: 8px; border: 2px solid var(--white); border-radius: 0 8px 0 8px; border-left: 0; border-bottom: 0; transform: rotate(0deg); }
+h2 { margin: 0 0 20px; font-weight: 800; font-size: clamp(30px, 4vw, 44px); line-height: 1.22; letter-spacing: -.04em; text-wrap: balance; }
+h2 em { font-style: normal; color: var(--g); }
+h3 { margin: 0 0 12px; font-weight: 800; font-size: 20px; letter-spacing: -.03em; }
+.h3-bar { padding-left: 14px; border-left: 4px solid var(--g); line-height: 1.2; }
+.head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 40px; flex-wrap: wrap; }
+.head-row h2 { margin-bottom: 0; }
+.head-desc { max-width: 46ch; margin: 0; }
+.head-center { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+.head-center .sec-mark { margin-inline: auto; }
+.head-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* split */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.split-rev .split-media { order: -1; }
+.lead { font-size: 18px; font-weight: 500; }
+.split-text > p:not(.lead) { color: var(--mut); }
+.feat { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 16px; }
+.feat li { display: flex; gap: 14px; align-items: flex-start; }
+.tick { width: 26px; height: 26px; flex: none; background: var(--y); border-radius: 3px; position: relative; margin-top: 2px; }
+.tick::after { content: ""; position: absolute; left: 9px; top: 4px; width: 7px; height: 13px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.feat b { font-weight: 800; font-size: 17px; }
+.feat p { margin: 2px 0 0; color: var(--mut); font-size: 15px; }
+.split-media { position: relative; padding: 0 0 40px 40px; }
+.split-rev .split-media { padding: 0 40px 40px 0; }
+.media-main { aspect-ratio: 5 / 4.4; max-width: 100%; }
+.media-box { position: absolute; left: 0; bottom: 0; background: var(--g); color: var(--white); padding: 22px 26px; display: flex; gap: 14px; align-items: center; z-index: 2; }
+.split-rev .media-box { left: auto; right: 0; }
+.media-box b { font: 800 46px/1 var(--f-num); letter-spacing: -.03em; }
+.media-box b small { font-size: 20px; }
+.media-box span { font-size: 14px; line-height: 1.4; }
+.media-box-y { background: var(--y); color: var(--ink); }
+.media-label { position: absolute; right: 0; bottom: 8px; background: var(--y); font-weight: 700; font-size: 13px; padding: 6px 14px; }
+
+.info-row { display: grid; grid-template-columns: 1fr 1.7fr; gap: 24px; margin-top: 72px; }
+.info-card { border: 1px solid var(--line); padding: 28px; min-width: 0; }
+.info-card > p.muted { margin-top: 0; font-size: 15px; }
+.org-dl { margin: 0; }
+.org-dl div { display: grid; grid-template-columns: 100px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+.org-dl div:last-child { border: 0; }
+.org-dl dt { color: var(--mut); }
+.org-dl dd { margin: 0; font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+
+/* tables */
+.tbl-wrap { overflow-x: auto; background: var(--white); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 640px; }
+.tbl th, .tbl td { padding: 13px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.tbl thead th { background: var(--gd); color: var(--white); font-weight: 600; font-size: 13.5px; white-space: nowrap; }
+.tbl tbody th { font-weight: 700; white-space: nowrap; }
+.tbl .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbl .strong { font-weight: 800; color: var(--g); }
+.tbl tfoot th, .tbl tfoot td { background: var(--gl); font-weight: 800; }
+.tbl small { display: block; color: var(--mut); font-size: 13px; margin-top: 3px; line-height: 1.55; }
+.tbl-curr tbody th { background: var(--soft); }
+.tbl-curr tr.is-hot td { background: #fff7d6; }
+.tbl-staff { min-width: 600px; }
+.info-card .tbl th, .info-card .tbl td { padding: 11px 10px; }
+.chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; background: var(--y); }
+.crit { margin: 0; padding-left: 18px; }
+.crit li + li { margin-top: 4px; }
+
+/* bands */
+.band { background: var(--g); color: var(--white); padding-block: 90px; }
+.band-dark { background: var(--gd); }
+.band-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+.band-head h2 { margin: 0; }
+.band-head h2 span { background: var(--y); color: var(--ink); padding: 0 10px; }
+.band-head p { margin: 0; max-width: 44ch; color: #e6f4e2; }
+.prog-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--white); }
+.prog { color: var(--ink); padding: 28px 24px; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+.prog:last-child { border: 0; }
+.prog.is-ready { background: var(--y); }
+.prog-badge { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 3px 10px; background: var(--gl); color: var(--gd); margin-bottom: 14px; }
+.prog.is-ready .prog-badge { background: var(--gd); color: var(--white); }
+.prog h3 { font-size: 20px; margin-bottom: 6px; }
+.prog-who { font-size: 13px; font-weight: 700; color: var(--g); margin: 0 0 10px; }
+.prog.is-ready .prog-who { color: var(--gd); }
+.prog p { margin: 0 0 16px; font-size: 14.5px; line-height: 1.6; }
+.prog-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(0, 0, 0, .1); display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 13px; color: var(--mut); flex-wrap: wrap; }
+.prog.is-ready .prog-foot { color: #4a3c00; }
+.prog-soon { font-size: 12px; padding: 2px 8px; border: 1px dashed var(--mut); }
+.link-arrow { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; text-decoration: none; color: var(--gd); }
+.link-arrow svg { width: 16px; }
+
+/* long program */
+.goals { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.goal { padding: 22px; background: var(--soft); border-top: 4px solid var(--g); }
+.goal-ic { width: 40px; height: 40px; background: var(--g); color: var(--white); display: grid; place-items: center; border-radius: 3px 12px 3px 12px; margin-bottom: 14px; }
+.goal-ic svg { width: 20px; }
+.goal h4 { margin: 0 0 6px; font-weight: 800; font-size: 17px; }
+.goal p { margin: 0; font-size: 14.5px; color: var(--mut); }
+.cohorts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.cohort { border: 2px solid var(--g); display: flex; flex-direction: column; }
+.cohort:nth-child(2) { border-color: var(--y-d); }
+.cohort-head { display: flex; justify-content: space-between; align-items: center; background: var(--g); color: var(--white); padding: 16px 24px; }
+.cohort:nth-child(2) .cohort-head { background: var(--y); color: var(--ink); }
+.cohort-no { font: 800 30px var(--f-num); }
+.cohort-hours b { font: 800 26px var(--f-num); }
+.cohort-dl { margin: 0; padding: 22px 24px; display: grid; gap: 12px; }
+.cohort-dl div { display: grid; grid-template-columns: 120px 1fr; gap: 10px; }
+.cohort-dl dt { font-size: 14px; color: var(--mut); }
+.cohort-dl dd { margin: 0; font-weight: 500; }
+.btn-cohort { margin: auto 24px 24px; padding: 14px; background: var(--ink); color: var(--white); border-radius: var(--r); }
+.btn-cohort:hover { background: var(--gd); }
+
+/* curriculum */
+.big-callout { display: flex; align-items: center; gap: 12px; background: var(--white); padding: 18px 24px; border-left: 6px solid var(--y); max-width: 480px; flex-wrap: wrap; }
+.big-callout b { font: 800 56px/1 var(--f-num); color: var(--g); }
+.big-callout span { font-weight: 700; line-height: 1.3; }
+.big-callout p { margin: 0; flex-basis: 100%; font-size: 13.5px; color: var(--mut); }
+.tab-bar { display: flex; gap: 0; border-bottom: 2px solid var(--line); margin-bottom: 26px; overflow-x: auto; }
+.tab-bar button { border: 0; background: none; padding: 14px 22px; font-weight: 700; color: var(--mut); cursor: pointer; border-bottom: 4px solid transparent; margin-bottom: -2px; white-space: nowrap; }
+.tab-bar button.on { color: var(--gd); border-bottom-color: var(--g); }
+.tab-bar-sm button { padding: 10px 14px; font-size: 14.5px; }
+.stack { margin-bottom: 20px; }
+.stack-bar { display: flex; height: 22px; gap: 3px; }
+.stack-bar span { flex: var(--f) 1 0; background: var(--g); }
+.stack-bar span.hot { background: var(--y); }
+.stack-bar span:last-child { background: var(--gd); }
+.stack-legend { display: flex; gap: 18px; margin-top: 10px; font-size: 13.5px; color: var(--mut); flex-wrap: wrap; }
+.stack-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+.l1 { background: var(--g); } .l2 { background: var(--y); } .l3 { background: var(--gd); }
+
+/* schedule */
+.sch-tools { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+.sch-search { flex: 1 1 280px; }
+.sch-search input { width: min(440px, 100%); padding: 12px 16px; border: 2px solid var(--line); border-radius: var(--r); background: var(--white); }
+.sch-search input:focus { border-color: var(--g); outline: none; }
+.sch-legend { display: flex; gap: 6px; flex-wrap: wrap; }
+.pl { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; white-space: nowrap; }
+.pl-L { background: var(--gl); color: var(--gd); }
+.pl-I { background: #fff1c2; color: #6a4f00; }
+.pl-O { background: var(--g); color: var(--white); }
+.acc-list { display: grid; gap: 8px; }
+.acc { background: var(--white); border: 1px solid var(--line); }
+.acc summary { list-style: none; display: flex; align-items: center; gap: 16px; padding: 16px 20px; cursor: pointer; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc-m { font: 800 20px var(--f-num); color: var(--gd); min-width: 3em; }
+.acc-sum { color: var(--mut); font-size: 14px; }
+.acc-ic { margin-left: auto; width: 30px; height: 30px; background: var(--gl); color: var(--gd); display: grid; place-items: center; transition: transform .25s; flex: none; }
+.acc-ic svg { width: 16px; }
+.acc[open] { border-color: var(--g); }
+.acc[open] summary { background: var(--gl); }
+.acc[open] .acc-ic { transform: rotate(45deg); background: var(--g); color: var(--white); }
+.acc.no-hit { opacity: .45; }
+.tbl-sch { min-width: 760px; }
+.tbl-sch thead th { background: var(--soft); color: var(--mut); }
+.tbl-sch .sch-date { font: 700 15px var(--f-num); color: var(--gd); width: 70px; background: var(--white); border-right: 1px solid var(--line); }
+.sch-time { white-space: nowrap; color: var(--mut); font-variant-numeric: tabular-nums; }
+.sch-t { white-space: nowrap; }
+.sch-t em { font-style: normal; font-size: 11.5px; margin-left: 6px; color: var(--mut); }
+tr.dim td { opacity: .25; }
+.sch-empty { padding: 20px; text-align: center; color: var(--mut); }
+
+/* faculty */
+.fac-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.fac { border: 1px solid var(--line); display: flex; flex-direction: column; background: var(--white); }
+.fac-photo { aspect-ratio: 1 / 1; max-width: 100%; }
+.fac-body { padding: 0 20px 22px; display: flex; flex-direction: column; flex: 1; }
+.fac-top { background: var(--g); color: var(--white); margin: -28px -20px 14px 0; padding: 12px 16px; position: relative; z-index: 2; display: flex; flex-direction: column; gap: 2px; }
+.fac h3 { margin: 0; font-size: 22px; display: flex; align-items: center; gap: 8px; }
+.fac-kind { font-size: 11.5px; font-weight: 700; padding: 1px 8px; background: var(--y); color: var(--ink); }
+.fac-ok { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; color: #eaffdf; }
+.fac-ok svg { width: 14px; }
+.fac-org { margin: 0 0 10px; color: var(--mut); font-size: 14px; font-weight: 500; }
+.fac-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.fac-tags span { font-size: 12px; font-weight: 700; padding: 2px 8px; background: var(--gl); color: var(--gd); }
+.fac-sub { margin: 0 0 16px; padding: 0; list-style: none; font-size: 13.5px; color: var(--mut); display: grid; gap: 3px; }
+.fac-sub li::before { content: "▸ "; color: var(--g); }
+.fac-total { margin: auto 0 0; padding: 10px 12px; background: var(--y); font-weight: 800; font-size: 15px; text-align: center; }
+
+/* facility */
+.own-stamp { display: flex; align-items: center; gap: 12px; margin: 0; font-weight: 800; }
+.own-stamp b { font: 800 40px var(--f-num); color: var(--g); }
+.facil-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: auto auto; gap: 16px; }
+.facil { margin: 0; position: relative; background: var(--white); display: flex; flex-direction: column; }
+.facil:nth-child(2) { grid-column: 1; grid-row: 1 / span 2; order: -1; }
+.facil-img { aspect-ratio: 16 / 10; max-width: 100%; }
+.facil:nth-child(2) .facil-img { aspect-ratio: auto; flex: 1; min-height: 320px; }
+.facil:nth-child(4) { grid-column: 2 / span 2; flex-direction: row; }
+.facil:nth-child(4) .facil-img { flex: 1.2; aspect-ratio: auto; min-height: 200px; }
+.facil:nth-child(4) figcaption { flex: 1; }
+.facil figcaption { padding: 16px 20px 20px; }
+.facil-kind { display: inline-block; font-size: 12px; font-weight: 800; background: var(--y); padding: 2px 10px; }
+.facil:nth-child(2) .facil-kind { background: var(--g); color: var(--white); }
+.facil h4 { margin: 8px 0 2px; font-size: 18px; font-weight: 800; }
+.facil-meta { margin: 0 0 6px; font-weight: 700; color: var(--gd); font-variant-numeric: tabular-nums; }
+.facil p { margin: 0; font-size: 14px; color: var(--mut); }
+.facil-own { position: absolute; top: 12px; left: 12px; z-index: 3; font-size: 12px; font-weight: 800; padding: 4px 10px; background: var(--gd); color: var(--white); }
+.equip-wrap { margin-top: 36px; }
+.equip-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--white); border: 1px solid var(--line); }
+.equip { padding: 20px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid var(--line); }
+.equip:last-child { border: 0; }
+.equip-cat { font-size: 12.5px; font-weight: 700; color: var(--g); }
+.equip b { font-size: 16px; }
+.equip-use { font-size: 13.5px; color: var(--mut); }
+
+/* admission */
+.flow { list-style: none; padding: 0; margin: 0 0 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.flow li { position: relative; padding: 22px 24px; background: var(--soft); border-top: 5px solid var(--g); display: flex; flex-direction: column; }
+.flow li:nth-child(2) { border-color: var(--y); }
+.flow li:last-child { background: var(--g); color: var(--white); border-color: var(--gd); }
+.flow li:not(:last-child)::after { content: ""; position: absolute; right: -14px; top: 50%; width: 12px; height: 12px; border: solid var(--g); border-width: 3px 3px 0 0; transform: translateY(-50%) rotate(45deg); }
+.flow-n { font: 800 13px var(--f-num); letter-spacing: .12em; color: var(--g); }
+.flow li:last-child .flow-n { color: var(--y); }
+.flow b { font-size: 24px; font-weight: 900; }
+.flow span:last-child { font-size: 14px; opacity: .85; }
+.adm-grid { display: grid; grid-template-columns: 320px 1fr; gap: 32px; align-items: start; }
+.adm-side { background: var(--soft); padding: 26px; border-left: 5px solid var(--y); }
+.adm-side h3 { font-size: 18px; }
+.adm-side h3:not(:first-child) { margin-top: 22px; }
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.checks li { display: flex; gap: 8px; font-size: 15px; font-weight: 500; }
+.checks svg { width: 18px; flex: none; color: var(--g); margin-top: 4px; }
+.dots { margin: 0; padding-left: 18px; font-size: 14px; color: var(--mut); display: grid; gap: 6px; }
+.adm-tabs { min-width: 0; }
+.elig { padding: 28px; background: var(--gl); font-size: 16px; font-weight: 500; }
+.elig p { margin: 0; }
+.tbl-grade { min-width: 480px; }
+.bar { display: inline-block; vertical-align: middle; width: 80px; height: 10px; background: var(--gl); margin-right: 10px; position: relative; }
+.bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--g); }
+
+/* kpi */
+.kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.kpi { background: var(--white); color: var(--ink); padding: 28px; display: flex; flex-direction: column; border-top: 6px solid var(--y); }
+.kpi h3 { font-size: 18px; }
+.kpi-num { margin: 0 0 14px; display: flex; align-items: baseline; gap: 8px; }
+.kpi-num b { font: 800 60px/1 var(--f-num); color: var(--g); letter-spacing: -.03em; }
+.kpi-num span { font-weight: 700; }
+.kpi-people { display: flex; align-items: center; gap: 5px; margin-bottom: 16px; flex-wrap: wrap; }
+.kpi-people i { width: 18px; height: 18px; background: var(--gl); }
+.kpi-people i.on { background: var(--g); }
+.kpi-people span { margin-left: 8px; font-size: 13.5px; font-weight: 800; background: var(--y); padding: 1px 8px; }
+.kpi-how { font-size: 14px; margin: 0 0 12px; color: var(--mut); }
+.kpi-how b { display: block; color: var(--ink); font-size: 13px; margin-bottom: 4px; }
+.kpi-why { margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; font-weight: 700; color: var(--gd); }
+
+/* support */
+.farm-card { margin-top: 72px; border: 1px solid var(--line); padding: 28px; }
+.farm-head { display: grid; grid-template-columns: 280px 1fr; gap: 24px; margin-bottom: 16px; }
+.farm-head p { margin: 0; }
+.timeline { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.timeline li { padding: 22px 24px; background: var(--gd); color: var(--white); }
+.timeline li:last-child { background: var(--y); color: var(--ink); }
+.timeline time { font: 700 13px var(--f-num); opacity: .85; }
+.timeline b { display: block; font-size: 18px; margin: 4px 0; }
+.timeline p { margin: 0; font-size: 14.5px; opacity: .9; }
+
+/* news */
+.news-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.notices { border-top: 2px solid var(--ink); }
+.notice { border-bottom: 1px solid var(--line); background: var(--white); }
+.notice summary { list-style: none; display: flex; gap: 12px; align-items: center; padding: 16px 14px; cursor: pointer; }
+.notice summary::-webkit-details-marker { display: none; }
+.notice-cat { flex: none; font-size: 12px; font-weight: 800; padding: 2px 8px; background: var(--g); color: var(--white); }
+.notice-title { flex: 1; min-width: 0; font-weight: 600; }
+.notice time { flex: none; font: 500 13px var(--f-num); color: var(--mut); }
+.notice[open] summary { color: var(--gd); }
+.notice p { margin: 0; padding: 0 14px 18px; color: var(--mut); font-size: 14.5px; }
+.faqs { display: grid; gap: 8px; }
+.faq { background: var(--white); border: 1px solid var(--line); }
+.faq summary { list-style: none; display: flex; gap: 12px; align-items: center; padding: 15px 16px; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq-q { flex: none; width: 28px; height: 28px; background: var(--y); display: grid; place-items: center; font: 800 14px var(--f-num); }
+.faq summary > span:nth-child(2) { flex: 1; font-weight: 700; }
+.faq[open] { border-color: var(--g); }
+.faq[open] .acc-ic { transform: rotate(45deg); background: var(--g); color: var(--white); }
+.faq p { margin: 0; padding: 0 16px 18px 56px; color: var(--mut); font-size: 14.5px; }
+
+/* apply */
+.apply { background: var(--g); color: var(--white); padding-block: 100px; position: relative; }
+.apply-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: start; }
+.leaf-badge-w { background: var(--y); color: var(--ink); margin-bottom: 20px; width: 48px; height: 48px; }
+.apply-intro p { color: #e8f6e3; }
+.apply-steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 8px; }
+.apply-steps li { display: flex; gap: 14px; align-items: center; background: rgba(255, 255, 255, .1); padding: 12px 16px; font-weight: 600; }
+.apply-steps b { font: 800 15px var(--f-num); color: var(--y); }
+.form-card { background: var(--white); color: var(--ink); padding: 32px; display: grid; gap: 16px; box-shadow: 14px 14px 0 var(--y); }
+.form-card-soft { box-shadow: none; border: 1px solid var(--line); background: var(--soft); }
+#apply-form { display: grid; gap: 16px; }
+.fs { border: 0; padding: 0; margin: 0; }
+.fs legend { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.radios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.radios label { cursor: pointer; }
+.radios input { position: absolute; opacity: 0; }
+.radios span { display: flex; flex-direction: column; height: 100%; padding: 12px 14px; border: 2px solid var(--line); font-size: 13.5px; transition: .2s; }
+.radios b { font-size: 17px; font-weight: 800; }
+.radios small { color: var(--mut); }
+.radios input:checked + span { border-color: var(--g); background: var(--gl); }
+.radios input:focus-visible + span { outline: 3px solid var(--y); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fld { display: grid; gap: 6px; min-width: 0; }
+.fld > span { font-size: 14px; font-weight: 700; }
+.fld input, .fld select, .fld textarea { width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-radius: var(--r); background: var(--white); }
+.fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--g); outline: none; }
+.fld textarea { resize: vertical; }
+.checks-in { display: flex; flex-wrap: wrap; gap: 8px; }
+.checks-in label { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); font-size: 14px; cursor: pointer; }
+.checks-in input, .agree input { accent-color: var(--g); width: 17px; height: 17px; }
+.agree { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--mut); }
+.done { text-align: center; padding: 28px 8px; }
+.done-ic { width: 64px; height: 64px; display: grid; place-items: center; margin: 0 auto 16px; background: var(--g); color: var(--white); font-size: 30px; font-weight: 800; border-radius: 4px 20px 4px 20px; }
+.done p { color: var(--mut); }
+
+/* location */
+.loc-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+.map { position: relative; border: 1px solid var(--line); }
+.map svg { width: 100%; height: auto; }
+.loc-addr { font-size: 22px; font-weight: 800; margin: 0; }
+.loc-info .muted { margin: 4px 0 18px; }
+.loc-dl { margin: 0 0 22px; display: grid; gap: 8px; border-top: 2px solid var(--ink); padding-top: 14px; }
+.loc-dl div { display: grid; grid-template-columns: 90px 1fr; }
+.loc-dl dt { color: var(--mut); }
+.loc-dl dd { margin: 0; font-weight: 700; }
+.loc-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 72px; align-items: start; }
+.contacts { display: grid; gap: 12px; }
+.contact { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "r n c" "r m c" "r e c"; column-gap: 16px; align-items: center; padding: 18px 20px; border: 1px solid var(--line); }
+.contact-role { grid-area: r; align-self: start; font-size: 12px; font-weight: 800; background: var(--g); color: var(--white); padding: 4px 9px; }
+.contact b { grid-area: n; font-size: 17px; }
+.contact .mono:nth-of-type(2) { grid-area: m; font-weight: 600; }
+.contact .mono:nth-of-type(3) { grid-area: e; color: var(--mut); font-size: 14px; overflow-wrap: anywhere; }
+.copy { grid-area: c; border: 2px solid var(--line); background: var(--white); padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.copy:hover { border-color: var(--g); }
+
+/* footer */
+.foot { border-top: 4px solid var(--g); background: var(--white); padding-block: 36px calc(36px + env(safe-area-inset-bottom, 0px)); }
+.foot-in { display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; }
+.foot-brand { display: flex; align-items: center; gap: 10px; font-size: 17px; }
+.foot p { margin: 0; color: var(--mut); font-size: 13.5px; }
+
+/* modal + toast */
+.modal { position: fixed; inset: 0; z-index: 100; background: rgba(20, 35, 20, .6); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.modal[hidden] { display: none; }
+.modal-card { position: relative; width: min(640px, 100%); max-height: 88vh; overflow: auto; background: var(--white); padding: 34px; border-top: 8px solid var(--g); }
+.modal-x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 0; background: var(--gl); font-size: 22px; cursor: pointer; }
+.modal-eyebrow { color: var(--g); font-weight: 700; font-size: 13px; margin: 0 0 6px; }
+.modal h3 { font-size: 26px; margin-bottom: 8px; }
+.modal .cohort-dl { padding: 12px 0 22px; }
+.modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-main { padding: 13px 20px; background: var(--g); color: var(--white); border-radius: var(--r); }
+.btn-ghost { padding: 13px 20px; background: var(--white); border: 2px solid var(--g) !important; color: var(--gd); border-radius: var(--r); }
+#toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 30px); opacity: 0; z-index: 120; background: var(--ink); color: var(--white); padding: 13px 22px; border-left: 6px solid var(--y); font-weight: 600; font-size: 14.5px; transition: .3s; max-width: calc(100% - 32px); pointer-events: none; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* responsive */
+@media (max-width: 1100px) {
+  .nav { display: none; position: fixed; top: calc(70px + 34px + env(safe-area-inset-top, 0px)); left: 0; right: 0; flex-direction: column; background: var(--white); padding: 8px max(20px, env(safe-area-inset-right, 0px)) 16px max(20px, env(safe-area-inset-left, 0px)); border-bottom: 3px solid var(--g); box-shadow: 0 12px 24px rgba(0, 0, 0, .08); }
+  .nav a { padding: 12px 6px; border-bottom: 1px solid var(--line); }
+  .nav-open .nav { display: flex; }
+  .burger { display: flex; margin-left: 0; }
+  .top-cta { margin-left: auto; }
+  .prog-grid, .fac-grid, .goals, .equip-list { grid-template-columns: repeat(2, 1fr); }
+  .prog:nth-child(2) { border-right: 0; }
+  .prog:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .split, .info-row, .adm-grid, .apply-grid { grid-template-columns: 1fr; }
+  .split-rev .split-media { order: 0; }
+}
+@media (max-width: 760px) {
+  .util { display: none; }
+  .nav { top: calc(70px + env(safe-area-inset-top, 0px)); }
+  .sec, .apply { padding-block: 64px; }
+  .band { padding-block: 64px; }
+  .hero { padding-top: 56px; }
+  .hero-leaf { width: 56px; }
+  .hero-stats { grid-template-columns: 1fr 1fr; margin-top: 48px; }
+  .hs { padding: 16px; }
+  .hs b { font-size: 28px; }
+  .hero-bg .ph-tag { bottom: auto; top: 10px; }
+  .cohorts, .kpi-grid, .timeline, .news-grid, .loc-grid, .contact-grid, .prog-grid, .fac-grid, .goals, .equip-list, .radios, .row2, .flow { grid-template-columns: 1fr; }
+  .prog, .equip { border-right: 0; border-bottom: 1px solid var(--line); }
+  .facil-grid { grid-template-columns: 1fr; }
+  .facil:nth-child(2) { grid-row: auto; }
+  .facil:nth-child(4) { grid-column: auto; flex-direction: column; }
+  .facil:nth-child(4) .facil-img { flex: none; aspect-ratio: 16 / 10; min-height: 0; }
+  .facil:nth-child(2) .facil-img { min-height: 220px; }
+  .flow li:not(:last-child)::after { display: none; }
+  .farm-head { grid-template-columns: 1fr; gap: 8px; }
+  .split-media, .split-rev .split-media { padding: 0 0 30px 20px; }
+  .split-rev .split-media { padding: 0 20px 30px 0; }
+  .media-box { padding: 14px 18px; }
+  .media-box b { font-size: 34px; }
+  .media-label { display: none; }
+  .cohort-dl div { grid-template-columns: 1fr; gap: 0; }
+  .info-card, .farm-card, .form-card, .modal-card { padding: 22px; }
+  .form-card { box-shadow: 8px 8px 0 var(--y); }
+  .faq p { padding-left: 16px; }
+  .notice summary { flex-wrap: wrap; }
+  .notice-title { flex-basis: 100%; order: 3; }
+  .top-cta { display: none; }
+  .burger { margin-left: auto; }
+  .contact { grid-template-columns: 1fr; grid-template-areas: "r" "n" "m" "e" "c"; row-gap: 4px; }
+  .contact-role { justify-self: start; margin-bottom: 6px; }
+  .copy { justify-self: start; margin-top: 8px; }
+  .foot-in { grid-template-columns: 1fr; gap: 12px; }
+  .fac-top { margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+</style>
+</head>
+<body>
+<div class="util">
+  <div class="wrap util-in">
+    <span>농림축산식품부 지정 청년귀농 장기교육 기관 · 2025~2027</span>
+    <span class="util-r"><span class="mono">TEL 064-767-0878</span><span>서귀포시 효돈로 95</span></span>
+  </div>
+</div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#top" aria-label="도레미영농아카데미 처음으로">
+      <span class="leaf-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15zM5 19l8-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="logo-txt">도레미영농아카데미<small>DOREMI FARMING ACADEMY</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#about">소개</a><a href="#programs">교육과정</a><a href="#curriculum">커리큘럼</a><a href="#faculty">강사진</a><a href="#facility">시설</a><a href="#admission">모집·선발</a><a href="#support">혜택</a><a href="#news">공지·FAQ</a><a href="#location">오시는 길</a>
+    </nav>
+    <a class="btn-g top-cta" href="#apply">수강신청</a>
+    <button class="burger" type="button" data-nav-toggle aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg ph" data-art="orchard" data-label="메인 비주얼 · 감귤 과원"></div>
+    <div class="wrap hero-in">
+      <div class="hero-logo">
+        <span class="hero-leaf"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58V20M32 34c-8-2-14-8-15-17 9 1 15 7 15 17zM32 28c7-2 12-8 13-16-8 1-13 7-13 16zM32 46c-9-1-16-7-18-15 9 0 16 6 18 15zM32 42c8-1 14-6 16-14-8 0-14 6-16 14z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h1>도레미<br>영농아카데미</h1>
+      </div>
+      <p class="hero-copy">제주에서 펼쳐지는 과수 농업인의 꿈,<br><mark>1급 농업마이스터</mark>와 함께 고품질 만감류 전문가로 거듭납니다.</p>
+      <div class="hero-btns">
+        <a class="btn-y" href="#apply">2026년 교육과정 신청하기</a>
+        <button class="btn-w" type="button" data-soon="아카데미 소개서">아카데미 소개 다운로드</button>
+      </div>
+    </div>
+    <div class="wrap hero-stats">
+      <div class="hs hs-g"><b>+350</b><span>기수별 교육시간</span></div>
+      <div class="hs"><b>230<small>h</small></b><span>만감류 현장실습</span></div>
+      <div class="hs"><b>4<small>인</small></b><span>1급 농업마이스터 강사</span></div>
+      <div class="hs hs-y"><b>18,000<small>㎡</small></b><span>자가보유 실습장</span></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="wrap split">
+      <div class="split-text">
+        <div class="sec-mark"></div>
+        <h2>제주 과수 농업인의<br><em>든든한 현장 교실</em></h2>
+        <p class="lead">도레미영농아카데미(주식회사 도라미)는 제주 귀농을 준비하는 청년과 감귤·만감류를 재배하는 제주 과수 영농인이 현장에 안정적으로 정착하고, 영농 단계마다 생기는 시행착오와 위험을 줄이도록 돕는 전문 농업교육 기관입니다.</p>
+        <p>이론 중심 강의를 지양하고 고품질 감귤·만감류 전문가 양성을 목표로 현장 맞춤형 실습 교육 체계를 운영합니다. 수료 후 제주 감귤 산업에 실질적으로 기여하는 정예 농업인재가 되도록 재배 기술과 농업 경영 노하우를 전수합니다.</p>
+        <ul class="feat">
+          <li><span class="tick"></span><div><b>현장 실습 중심</b><p>전정·적과·시비·방제를 과원에서 직접 배웁니다.</p></div></li>
+          <li><span class="tick"></span><div><b>마이스터 직강</b><p>1급 농업마이스터와 WPL 현장교수진이 가르칩니다.</p></div></li>
+          <li><span class="tick"></span><div><b>정착까지 동행</b><p>농지 임대, 판로 연계, 사후 멘토링을 지원합니다.</p></div></li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <div class="media-main ph" data-art="farmer" data-label="현장 실습 사진"></div>
+        <div class="media-box"><b>23<small>년</small></b><span>김종우 대표<br>현장 경력</span></div>
+        <span class="media-label">Fresh Farming · 효돈 실습장</span>
+      </div>
+    </div>
+    <div class="wrap info-row">
+      <div class="info-card">
+        <h3 class="h3-bar">기관 현황</h3>
+        <div data-render="org-table"></div>
+      </div>
+      <div class="info-card info-wide">
+        <h3 class="h3-bar">운영 조직</h3>
+        <p class="muted">교육 기획·총괄, 현장 교육 운영 및 교육생 관리, 사업비 정산 및 e나라도움 관리 전담 인력으로 책임 있는 교육 서비스를 제공합니다.</p>
+        <div data-render="staff"></div>
+        <p class="note">e나라도움 담당자 국고보조금 사업 수행경력: 첨단공동실습장(농정원) 2022~2025년, WPL 현장실습교육(농정원) 2022~2025년 참여</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="band" id="programs">
+    <div class="wrap">
+      <div class="band-head">
+        <h2>내게 맞는 <span>교육과정</span></h2>
+        <p>귀농 준비 단계부터 현업 농가의 기술 심화까지, 제주 과수 영농인을 위한 과정을 운영합니다.</p>
+      </div>
+      <div class="prog-grid" data-render="programs"></div>
+    </div>
+  </section>
+
+  <!-- LONG PROGRAM -->
+  <section class="sec" id="program">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <div class="sec-mark"></div>
+          <h2>2026년 청년귀농<br><em>장기교육 과정</em></h2>
+        </div>
+        <p class="muted head-desc">농림축산식품부와 농림수산식품교육문화정보원(농정원)이 지정한 과정입니다. 귀농 청년의 성공적인 영농 정착과 제주 만감류 산업 강화를 목표로 운영합니다.</p>
+      </div>
+      <ul class="goals" data-render="goals"></ul>
+      <div class="cohorts" data-render="cohorts"></div>
+    </div>
+  </section>
+
+  <!-- CURRICULUM -->
+  <section class="sec sec-soft" id="curriculum">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <div class="sec-mark"></div>
+          <h2>커리큘럼 &amp;<br><em>월별 교육일정</em></h2>
+        </div>
+        <div class="big-callout"><b>230</b><span>시간<br>영농현장실습</span><p>농정원 지침 최소시간 75시간을 크게 웃도는 현장 중심 배치</p></div>
+      </div>
+      <div class="tabs" data-tabs>
+        <div class="tab-bar" role="tablist">
+          <button type="button" data-tab="area" class="on">영역별 교육구조</button>
+          <button type="button" data-tab="c1">1기 월별 세부일정</button>
+          <button type="button" data-tab="c2">2기 월별 세부일정</button>
+        </div>
+        <div data-panel="area">
+          <div class="stack" aria-label="영역별 배정시간 (총 350시간)">
+            <div class="stack-bar">
+              <span style="--f:13" title="영농지역 및 품목 탐색 13h"></span><span style="--f:56" title="농업생산기초 56h"></span><span style="--f:27" title="농업경영기초 27h"></span><span class="hot" style="--f:230" title="영농현장실습 230h"></span><span style="--f:24" title="정착단계 24h"></span>
+            </div>
+            <div class="stack-legend"><span><i class="l1"></i>진입단계 96h</span><span><i class="l2"></i>영농현장실습 230h</span><span><i class="l3"></i>정착단계 24h</span></div>
+          </div>
+          <div data-render="curriculum"></div>
+        </div>
+        <div data-panel="c1" hidden><div data-render="schedule-c1"></div></div>
+        <div data-panel="c2" hidden><div data-render="schedule-c2"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACULTY -->
+  <section class="sec" id="faculty">
+    <div class="wrap">
+      <div class="head-center">
+        <div class="sec-mark"></div>
+        <h2>1급 농업마이스터 <em>강사진</em></h2>
+        <p class="muted">1급 농업마이스터와 WPL 현장교수진 중심으로 내부 강사 80%, 외부 전문 강사 20%의 비율을 유지합니다.</p>
+      </div>
+      <div class="fac-grid" data-render="faculty"></div>
+    </div>
+  </section>
+
+  <!-- FACILITY -->
+  <section class="sec sec-soft" id="facility">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <div class="sec-mark"></div>
+          <h2>교육 시설 &amp;<br><em>실습 기자재</em></h2>
+        </div>
+        <p class="own-stamp"><b>100%</b>전 시설 자가보유</p>
+      </div>
+      <div class="facil-grid" data-render="facilities"></div>
+      <div class="equip-wrap">
+        <h3 class="h3-bar">스마트팜 · 농기계 장비</h3>
+        <ul class="equip-list" data-render="equipment"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMISSION -->
+  <section class="sec" id="admission">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <div class="sec-mark"></div>
+          <h2>교육생 모집 &amp;<br><em>3단계 선발 절차</em></h2>
+        </div>
+        <div class="head-btns">
+          <button class="btn-line" type="button" data-soon="교육 신청서 서식">교육 신청서 서식 다운로드</button>
+          <a class="btn-g" href="#apply">온라인 선발 접수하기</a>
+        </div>
+      </div>
+      <ol class="flow">
+        <li><span class="flow-n">STEP 1</span><b>서류심사</b><span>100점 만점 · 내외부 전문가 3인</span></li>
+        <li><span class="flow-n">STEP 2</span><b>적격심사</b><span>농정원 서류심사표 제출 · 종합 검증</span></li>
+        <li><span class="flow-n">STEP 3</span><b>면접심사</b><span>100점 만점 · 심층 면접</span></li>
+      </ol>
+      <div class="adm-grid">
+        <aside class="adm-side">
+          <h3>모집 대상</h3>
+          <ul class="checks" data-render="targets"></ul>
+          <h3>홍보 · 상담 채널</h3>
+          <ul class="dots" data-render="channels"></ul>
+          <p class="note">심사위원 · 김종우 대표, 박광일 마이스터, 문호진 마이스터</p>
+        </aside>
+        <div class="tabs adm-tabs" data-tabs>
+          <div class="tab-bar tab-bar-sm" role="tablist">
+            <button type="button" data-tab="doc" class="on">서류심사 기준</button>
+            <button type="button" data-tab="grade">등급별 평점</button>
+            <button type="button" data-tab="elig">적격심사</button>
+            <button type="button" data-tab="iv">면접심사 기준</button>
+          </div>
+          <div data-panel="doc"><div data-render="doc-eval"></div></div>
+          <div data-panel="grade" hidden><div data-render="grades"></div></div>
+          <div data-panel="elig" hidden><div class="elig"><p>1단계 서류심사 결과를 바탕으로 농림수산식품교육문화정보원(농정원)에 서류심사표를 제출해 종합 적격 여부를 검증합니다.</p></div></div>
+          <div data-panel="iv" hidden><div data-render="interview"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI -->
+  <section class="band band-dark" id="kpi">
+    <div class="wrap">
+      <div class="band-head">
+        <h2>교육 성과 <span>핵심목표(KPI)</span></h2>
+        <p>표준화된 정량 지표로 교육생의 영농 역량 성과를 관리합니다.</p>
+      </div>
+      <div class="kpi-grid" data-render="kpi"></div>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section class="sec" id="support">
+    <div class="wrap split split-rev">
+      <div class="split-media">
+        <div class="media-main ph" data-art="fruit" data-label="수확 감귤 · 판로 연계"></div>
+        <div class="media-box media-box-y"><b>1,000<small>kg+</small></b><span>멘티 1인당<br>직거래 판로 연계</span></div>
+      </div>
+      <div class="split-text">
+        <div class="sec-mark"></div>
+        <h2>판로부터 농지까지<br><em>정착 인큐베이팅</em></h2>
+        <ul class="feat">
+          <li><span class="tick"></span><div><b>직거래 판로 연결</b><p>멘티 1인당 감귤류 최소 1,000kg 이상, 총 2회 판로 연계 및 판매 보장을 지원합니다.</p></div></li>
+          <li><span class="tick"></span><div><b>온라인 브랜드 구축</b><p>교육생 전용 개별 홈페이지 구축과 SNS 마케팅 연계 홍보를 돕습니다.</p></div></li>
+          <li><span class="tick"></span><div><b>공동 인프라 무상 활용</b><p>상품화를 위한 선과기, 포장 박스, 농자재를 함께 씁니다.</p></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="farm-card">
+        <div class="farm-head">
+          <h3 class="h3-bar">멘토 소유 농지 임대</h3>
+          <p class="muted">초기 과원 매입 부담 없이 멘토 소유 농지를 임대해 경영을 실전으로 경험합니다. 재배경비는 멘티가 부담하고 수익 창출·매출 분담 구조를 적용합니다.</p>
+        </div>
+        <div data-render="farms"></div>
+      </div>
+      <ol class="timeline">
+        <li><time>2026.10 ~</time><b>전담 멘토 학습조직</b><p>수료 후 전담 멘토와 함께하는 영농 학습조직으로 현장 애로사항을 해결합니다.</p></li>
+        <li><time>2026.11 ~ 2027.02</time><b>스마트팜 보육사업 연계 지도</b><p>차년도 스마트팜 보육사업 안내와 선발 대비 맞춤형 컨설팅을 제공합니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="sec sec-soft" id="news">
+    <div class="wrap news-grid">
+      <div>
+        <div class="sec-mark"></div>
+        <h2>공지<em>사항</em></h2>
+        <div class="notices" data-render="notices"></div>
+        <p class="note">시안용 예시 게시물입니다.</p>
+      </div>
+      <div>
+        <div class="sec-mark"></div>
+        <h2>자주 묻는 <em>질문</em></h2>
+        <div class="faqs" data-render="faq"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY -->
+  <section class="apply" id="apply">
+    <div class="wrap apply-grid">
+      <div class="apply-intro">
+        <span class="leaf-badge leaf-badge-w"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15zM5 19l8-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>지금, 제주 과수 농업의<br>첫 실습을 신청하세요</h2>
+        <p>기본 정보를 남겨 주시면 담당자가 모집요강과 신청서 서식을 안내해 드립니다. 서류 제출 후 3단계 선발 절차가 진행됩니다.</p>
+        <ul class="apply-steps">
+          <li><b>01</b>온라인 신청</li><li><b>02</b>신청서 서식 제출</li><li><b>03</b>서류·적격·면접 심사</li><li><b>04</b>최종 합격 · 입교</li>
+        </ul>
+      </div>
+      <div class="form-card">
+        <form id="apply-form" novalidate>
+          <fieldset class="fs">
+            <legend>신청 과정</legend>
+            <div class="radios">
+              <label><input type="radio" name="cohort" value="1" required checked><span><b>1기</b> 청년귀농 장기교육<small>2026.2.3 ~ 6.2</small></span></label>
+              <label><input type="radio" name="cohort" value="2"><span><b>2기</b> 청년귀농 장기교육<small>2026.6.9 ~ 10.16</small></span></label>
+              <label><input type="radio" name="cohort" value="0"><span><b>재직 농업인</b> 과정 관심 등록<small>개설 시 안내</small></span></label>
+            </div>
+          </fieldset>
+          <div class="row2">
+            <label class="fld"><span>이름 *</span><input id="f-name" name="name" required autocomplete="name" placeholder="홍길동"></label>
+            <label class="fld"><span>생년월일</span><input id="f-birth" name="birth" type="date"></label>
+          </div>
+          <div class="row2">
+            <label class="fld"><span>휴대전화 *</span><input id="f-phone" name="phone" type="tel" required placeholder="010-0000-0000"></label>
+            <label class="fld"><span>이메일</span><input id="f-mail" name="email" type="email" placeholder="name@example.com"></label>
+          </div>
+          <div class="row2">
+            <label class="fld"><span>거주 지역</span><input id="f-area" name="area" placeholder="예: 서귀포시 남원읍"></label>
+            <label class="fld"><span>영농 경력</span>
+              <select id="f-career" name="career"><option>귀농 준비 중 (경력 없음)</option><option>1년 미만</option><option>1~5년</option><option>5년 이상</option></select></label>
+          </div>
+          <fieldset class="fs">
+            <legend>이수한 교육 (해당 항목 모두)</legend>
+            <div class="checks-in">
+              <label><input type="checkbox" name="edu" value="귀농"> 귀농 교육</label>
+              <label><input type="checkbox" name="edu" value="시설감귤"> 시설감귤 입문 과정</label>
+              <label><input type="checkbox" name="edu" value="청년농업인"> 청년농업인 과정</label>
+              <label><input type="checkbox" name="edu" value="온라인"> 온라인 필수 사전교육</label>
+            </div>
+          </fieldset>
+          <label class="fld"><span>지원 동기 · 영농 계획</span><textarea id="f-msg" name="msg" rows="4" placeholder="재배하고 싶은 품목, 영농 계획 등을 자유롭게 적어 주세요."></textarea></label>
+          <label class="agree"><input type="checkbox" id="f-agree" required> 개인정보 수집·이용(선발 안내 목적, 1년 보관)에 동의합니다. *</label>
+          <button class="btn-g btn-block" type="submit">신청서 제출하기</button>
+        </form>
+        <div id="apply-done" class="done" hidden>
+          <span class="done-ic">✓</span>
+          <h3><span data-done-name></span>님, 신청이 접수되었습니다</h3>
+          <p><span data-done-cohort></span> 신청 내용을 확인한 뒤 담당자가 연락드립니다.</p>
+          <p class="note">시안 화면입니다. 실제 접수는 구글폼·이메일 등과 연동한 뒤 동작합니다.</p>
+          <button type="button" class="btn-line" id="apply-again">다시 작성하기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION + CONTACT -->
+  <section class="sec" id="location">
+    <div class="wrap loc-grid">
+      <div class="map">
+        <svg viewBox="0 0 600 400" aria-hidden="true">
+          <rect width="600" height="400" fill="#eef5e6"/>
+          <path d="M0 310 Q150 285 300 312 T600 300 L600 400 L0 400Z" fill="#cfe5f1"/>
+          <path d="M70 0 L130 400 M0 170 L600 130 M390 0 Q370 210 430 400" stroke="#ffffff" stroke-width="16" fill="none"/>
+          <path d="M0 170 L600 130" stroke="#ffc928" stroke-width="6" fill="none"/>
+          <g fill="#bfe0a6"><circle cx="230" cy="80" r="28"/><circle cx="510" cy="70" r="30"/><circle cx="260" cy="240" r="24"/><circle cx="530" cy="240" r="24"/></g>
+          <g transform="translate(382 106)"><path d="M0 0c-15 0-25 10-25 24 0 18 25 38 25 38s25-20 25-38C25 10 15 0 0 0z" fill="#3aa335"/><circle cx="0" cy="23" r="9" fill="#fff"/></g>
+          <rect x="414" y="100" width="168" height="34" rx="4" fill="#17602a"/>
+          <text x="426" y="123" font-size="16" font-weight="700" fill="#fff" font-family="sans-serif">도레미영농아카데미</text>
+          <text x="20" y="160" font-size="14" fill="#5b6f5b" font-family="sans-serif">효돈로</text>
+        </svg>
+        <span class="ph-tag">약도 이미지 · 실제 지도로 교체</span>
+      </div>
+      <div class="loc-info">
+        <div class="sec-mark"></div>
+        <h2>오시는 <em>길</em></h2>
+        <p class="loc-addr">제주특별자치도 서귀포시 효돈로 95</p>
+        <p class="muted">주식회사 도라미 교육장 및 실습장</p>
+        <dl class="loc-dl">
+          <div><dt>대표 전화</dt><dd class="mono">064-767-0878</dd></div>
+          <div><dt>팩스</dt><dd class="mono">064-751-2265</dd></div>
+          <div><dt>홈페이지</dt><dd>www.hallabong.info</dd></div>
+        </dl>
+        <div class="loc-btns">
+          <a class="btn-g" href="https://map.naver.com/p/search/%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C%20%ED%9A%A8%EB%8F%88%EB%A1%9C%2095" target="_blank" rel="noopener">네이버 지도</a>
+          <a class="btn-y" href="https://map.kakao.com/?q=%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C%20%ED%9A%A8%EB%8F%88%EB%A1%9C%2095" target="_blank" rel="noopener">카카오맵</a>
+          <button class="btn-line" type="button" data-copy="제주특별자치도 서귀포시 효돈로 95">주소 복사</button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap contact-grid" id="contact">
+      <div>
+        <h3 class="h3-bar">담당자 연락처</h3>
+        <div class="contacts" data-render="contacts"></div>
+      </div>
+      <form id="inquiry-form" class="form-card form-card-soft" novalidate>
+        <h3 class="h3-bar">간편 문의</h3>
+        <div class="row2">
+          <label class="fld"><span>이름</span><input id="q-name" name="qname" required></label>
+          <label class="fld"><span>연락처</span><input id="q-phone" name="qphone" type="tel" required></label>
+        </div>
+        <label class="fld"><span>문의 내용</span><textarea id="q-msg" name="qmsg" rows="3" required placeholder="교육 일정, 자부담금, 실습 장소 등"></textarea></label>
+        <button class="btn-g btn-block" type="submit">문의 보내기</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><span class="leaf-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15zM5 19l8-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>도레미영농아카데미</b></div>
+    <p>주식회사 도라미 · 대표 김종우 · 제주특별자치도 서귀포시 효돈로 95<br>TEL 064-767-0878 · FAX 064-751-2265 · www.hallabong.info</p>
+    <p class="foot-c">© <span data-year>2026</span> DORAMI Co., Ltd.</p>
+  </div>
+</footer>
+<script>
+/* 도레미영농아카데미 공통 콘텐츠 데이터 (A안/B안 공용) */
+window.ACADEMY = (function () {
+  // 강사 코드: K 김종우(내부) / P 박광일(외부) / H 김희찬(외부) / M 문호진(외부)
+  // 장소 코드: L 내부강의실 / O 외부실습장 / I 내부실습장
+  // 날짜가 비어 있는 줄은 위 날짜의 이어지는 시간표입니다.
+  const S = {
+    c1: [
+      { m: '2월', sum: '총 8회 / 44시간', rows: `
+2/10|10:00~12:00|영농 기반 핵심 요소|K|L
+|13:00~18:00|농업기초기술 (만감류재배 기초)|P|L
+2/12|10:00~12:00|청년귀농 영농기반 구축전략|K|L
+|13:00~18:00|농업기초기술 (토양, 환경관리)|P|L
+2/13|10:00~12:00|청년귀농을 위한 지역탐색 (지역별 농촌의 특성)|K|L
+|13:00~18:00|농업기초기술 (수세관리)|P|O
+2/19|10:00~12:00|청년귀농을 위한 지역탐색 (농촌으로서의 제주도)|K|L
+|13:00~18:00|청년귀농에게 적합한 지역, 품목 선택|P|L
+2/20|10:00~12:00|청년귀농을 위한 품목탐색 (지역별 품목 소개)|K|L
+|13:00~18:00|농업기초기술 (시설원예 온실환경과 재배)|P|L
+2/24|10:00~12:00|청년귀농을 위한 품목탐색 (만감류의 특성)|K|L
+|13:00~14:00|농업기초기술 (전정, 개화 관리)|K|L
+|14:00~18:00|스마트팜 시설 및 기초기술 (스마트팜 H/W 이해)|K|L
+2/26|10:00~12:00|스마트팜 시설 및 기초기술 (스마트팜 S/W 이해)|K|L
+|13:00~18:00|PLS 및 농약안전 사용 (PLS제도의 이해)|P|L
+2/27|10:00~12:00|농업기계 운전 및 사용법|K|O
+|13:00~18:00|PLS 및 농약안전 사용 (농약안전사용 원칙)|H|L` },
+      { m: '3월', sum: '총 13회 / 88시간', rows: `
+3/3|10:00~12:00|농업기계 안전사용 (농업기계 안전사고 사례)|K|L
+|13:00~18:00|농작업 안전관리 (농작업 안전관리 원칙)|H|O
+3/5|10:00~11:00|농업기계 안전사용 (농업기계 안전사고 사례)|K|L
+|11:00~12:00|농업경영 기초 (원가계산 등)|K|L
+|13:00~18:00|농작업 안전관리 (농작업 안전사고 사례)|H|L
+3/6|10:00~12:00|묘목 식재 및 초기 수형 잡기 실습|K|I
+|13:00~18:00|농업경영 기초 (원가계산 및 농업 생산관리)|H|L
+3/10|10:00~14:00|해거리 방지를 위한 착과량 조절 및 적과 실습|K|I
+|14:00~18:00|농업경영 기초 (농업 경영전략과 시스템)|K|L
+3/12|10:00~12:00|농산물 유통전략 (농산물 유통과정)|K|L
+|13:00~18:00|농업 재무회계 (회계의 이론적 기초)|H|L
+3/13|10:00~12:00|농산물 유통전략 (온라인 도매시장 활용)|K|L
+|13:00~16:00|농업 재무회계 (재무제표 기초)|M|L
+|16:00~18:00|전자상거래 및 온라인 마케팅 (스마트스토어 활용)|M|L
+3/17|10:00~12:00|전자상거래 및 온라인 마케팅 (SNS 활용)|K|L
+|13:00~18:00|토양분석 및 적정 시비량 파악 실습|M|O
+3/19|10:00~12:00|노지감귤 전지, 전정 실습|K|O
+|13:00~18:00|저장을 위한 예조 및 예냉 실습|M|O
+3/20|10:00~12:00|만감류(한라봉, 레드향 등) 전지, 전정 실습|K|O
+|13:00~18:00|수세회복을 위한 엽면 시비 실습|K|O
+3/24|10:00~12:00|PLS 및 농약안전 사용 (농약 안전관리 실무)|K|O
+|13:00~18:00|토양 개량을 위한 시비방법 실습|K|O
+3/26|10:00~12:00|고품질 생산을 위한 스마트팜 기초|K|L
+|13:00~18:00|물빠짐을 위한 배수로 조성 실습|K|O
+3/27|10:00~12:00|농작업 안전관리 (주요 안전사고 유형)|K|L
+|13:00~18:00|봄철 병해충 방제 실습|K|O
+3/31|10:00~12:00|스마트팜 모형 분해조립 실습|K|L
+|13:00~18:00|시기별 수분 관리 기술 실습|K|I` },
+      { m: '4월', sum: '총 13회 / 88시간', rows: `
+4/2|10:00~11:00|농산물 유통 전략 (농가 유형에 맞는 유통 채널)|K|L
+|11:00~12:00|흑점병 방제 위한 식은가지 제거 실습|K|O
+|13:00~18:00|순관리를 위한 예비지 설정 실습|K|O
+4/3|10:00~11:00|과원 기반 조성을 위한 간벌 작업 실습|K|O
+|11:00~12:00|귀농인 농산업 비즈니스 모델 개발 (농업과 경영)|K|L
+|13:00~18:00|창가병 및 궤양병 방제위한 보르도액 활용 실습|K|O
+4/7|10:00~12:00|광합성 활성화를 위한 방풍수 제거 실습|K|O
+|13:00~18:00|물빠짐 개선을 위한 배수로 조성 실습|K|O
+4/9|10:00~12:00|귀농인 농산업 비즈니스 모델 개발 (목표설정)|K|L
+|13:00~18:00|저장을 위한 예조 및 예냉 실습|K|O
+4/10|10:00~12:00|귀농인 농산업 비즈니스 모델 개발 (1차 산업을 넘어선 농업)|K|L
+|13:00~18:00|신품종 고접갱신 실습|K|O
+4/14|10:00~11:00|귀농인 비즈니스 모델 개발 (4차산업혁명시대 비즈니스 모델)|K|L
+|11:00~12:00|사업계획서 작성 (작성 기초)|K|L
+|13:00~18:00|전지전정 실습|K|O
+4/16|10:00~12:00|사업계획서 작성 (작성 요령)|K|L
+|13:00~18:00|수세회복 위한 엽면시비 실습|K|O
+4/17|10:00~12:00|사업계획서 작성 (작성 예시)|K|L
+|13:00~18:00|비파괴당도계 데이터 축적방법 실습|K|O
+4/21|10:00~12:00|사업계획서 작성 (작성 실습)|K|L
+|13:00~18:00|신품종 묘목 식재 실습|K|O
+4/23|10:00~11:00|사업계획서 작성 (작성 피드백)|K|L
+|11:00~12:00|수세회복 위한 엽면시비 실습|K|O
+|13:00~18:00|품종별 시비량 산정 실습|K|O
+4/24|10:00~12:00|미량요소 결핍 확인 및 공급 실습|K|O
+|13:00~18:00|지역별 발아 시기에 따른 엽면시비 실습|K|O
+4/28|10:00~12:00|창가병, 궤양병 방제위한 보르도액 방제 실습|K|O
+|13:00~18:00|방화해충 확인 및 엽면시비 실습|K|O
+4/30|10:00~12:00|하우스내 물관리 실습|K|O
+|13:00~18:00|과다 착화 나무의 적화 작업 실습|K|O` },
+      { m: '5월', sum: '총 12회 / 82시간', rows: `
+5/1|10:00~12:00|하우스내 온습도관리 실습|K|O
+|13:00~18:00|토양 개선 위한 심경후 고토석회시비 실습|K|O
+5/7|10:00~12:00|곰팡이병 방제 실습|K|O
+|13:00~18:00|노지 봄철 전정 실습|K|O
+5/8|10:00~12:00|하우스내 적정 토양 습도 파악 및 유지 방법 실습|K|O
+|13:00~18:00|병해충 (응애, 깍지벌레 등) 방제 실습|K|O
+5/12|10:00~12:00|수세회복 위한 영양제 살포 (오메라) 실습|K|O
+|13:00~18:00|수세회복 위한 영양제 살포 (스테비아) 실습|K|O
+5/14|10:00~12:00|방화해충 (진딧물, 귤굴나방 등) 방제 실습|K|O
+|13:00~18:00|성목이식 이해와 실습|K|O
+5/15|10:00~12:00|물빠짐 위한 배수로 조성 실습|K|O
+|13:00~18:00|만개에 따른 꽃따기 실습|K|O
+5/19|10:00~12:00|곰팡이병 방제 실습|K|O
+|13:00~18:00|계통별 농약 분류 (살충, 살균제 등) 실습|K|O
+5/21|10:00~12:00|우산식 지지대 설치 실습|K|O
+|13:00~18:00|토양수분 측정기 설치 및 관수 실습|K|O
+5/22|10:00~12:00|하우스내 온도관리 실습|K|O
+|13:00~18:00|자동 개폐기 보수관련 연결법 실습|K|O
+5/26|13:00~17:00|농업경영 관점의 영농기반 구축|K|O
+|17:00~18:00|동력분무기 보수 실습|K|O
+5/28|10:00~12:00|병해충 예찰 및 친환경 방제 실습|K|O
+|13:00~18:00|농사용 분전반 제작 실습|K|O
+5/29|10:00~12:00|노지감귤 스마트팜 데이터 관리 실습|K|O
+|13:00~18:00|만감류 스마트팜 데이터 관리 실습|K|O` },
+      { m: '6월', sum: '총 4회 / 28시간', rows: `
+6/2|10:00~12:00|노지감귤 선도농가 견학 및 전정실습|K|O
+|13:00~18:00|만감류 선도농가 전정 실습|K|O
+6/9|10:00~12:00|피복재배 설치를 위한 다양한 준비작업|K|O
+|13:00~18:00|피복재 설치 및 관수 제어 실습|K|O
+6/11|10:00~12:00|영농기반 조성과 관리 (배수로 조성 등)|K|O
+|13:00~18:00|토양피복 (타이백) 설치 실습|K|O
+6/12|10:00~12:00|귀농인 비즈니스 모델 개발 (수익 구조와 손익분기점)|K|O
+|13:00~18:00|토양 피복 자재별 설치 및 특성 관리 실습|K|O` }
+    ],
+    c2: [
+      { m: '6월', sum: '총 3회 / 21시간', rows: `
+6/16|10:00~12:00|영농 기반 핵심 요소|K|L
+|13:00~18:00|농업기초기술 (만감류재배 기초)|P|L
+6/18|10:00~12:00|청년귀농 영농기반 구축전략|K|L
+|13:00~18:00|농업기초기술 (토양, 환경관리)|P|L
+6/19|10:00~12:00|청년귀농을 위한 지역탐색 (지역별 농촌의 특성)|K|L
+|13:00~18:00|농업기초기술 (수세관리)|P|O` },
+      { m: '7월', sum: '총 13회 / 88시간', rows: `
+7/2|10:00~12:00|청년귀농을 위한 지역탐색 (농촌으로서의 제주도)|K|L
+|13:00~18:00|청년귀농에게 적합한 지역, 품목 선택|P|L
+7/3|10:00~12:00|청년귀농을 위한 품목탐색 (지역별 품목 소개)|K|L
+|13:00~18:00|농업기초기술 (시설원예 온실환경과 재배)|P|L
+7/7|10:00~12:00|청년귀농을 위한 품목탐색 (만감류의 특성)|K|L
+|13:00~14:00|농업기초기술 (전정, 개화 관리)|K|L
+|14:00~18:00|스마트팜 시설 및 기초기술 (스마트팜 H/W 이해)|K|L
+7/9|10:00~12:00|스마트팜 시설 및 기초기술 (스마트팜 S/W 이해)|K|L
+|13:00~18:00|PLS 및 농약안전 사용 (PLS제도의 이해)|P|L
+7/10|10:00~12:00|농업기계 운전 및 사용법|K|O
+|13:00~18:00|PLS 및 농약안전 사용 (농약안전사용 원칙)|H|L
+7/14|10:00~12:00|농업기계 안전사용 (농업기계 안전사고 사례)|K|L
+|13:00~18:00|농작업 안전관리 (농작업 안전관리 원칙)|H|O
+7/16|10:00~11:00|농업기계 안전사용 (농업기계 안전사고 사례)|K|L
+|11:00~12:00|농업경영 기초 (원가계산 등)|K|L
+|13:00~18:00|농작업 안전관리 (농작업 안전사고 사례)|H|L
+7/17|10:00~12:00|묘목 식재 및 초기 수형 잡기 실습|K|I
+|13:00~18:00|농업경영 기초 (원가계산 및 농업 생산관리)|H|L
+7/21|10:00~14:00|해거리 방지를 위한 착과량 조절 및 적과 실습|K|I
+|14:00~18:00|농업경영 기초 (농업 경영전략과 시스템)|K|L
+7/23|10:00~12:00|농산물 유통전략 (농산물 유통과정)|K|L
+|13:00~18:00|농업 재무회계 (회계의 이론적 기초)|H|L
+7/24|10:00~12:00|농산물 유통전략 (온라인 도매시장 활용)|K|L
+|13:00~16:00|농업 재무회계 (재무제표 기초)|M|L
+|16:00~18:00|전자상거래 및 온라인 마케팅 (스마트스토어 활용)|M|L
+7/30|10:00~12:00|전자상거래 및 온라인 마케팅 (SNS 활용)|K|L
+|13:00~18:00|토양분석 및 적정 시비량 파악 실습|M|O
+7/31|10:00~12:00|노지감귤 전지, 전정 실습|K|O
+|13:00~18:00|저장을 위한 예조 및 예냉 실습|M|O` },
+      { m: '8월', sum: '총 12회 / 81시간', rows: `
+8/4|10:00~12:00|만감류(한라봉, 레드향 등) 전지, 전정 실습|K|O
+|13:00~18:00|수세회복을 위한 엽면 시비 실습|K|O
+8/6|10:00~12:00|PLS 및 농약안전 사용 (농약 안전관리 실무)|K|O
+|13:00~18:00|토양 개량을 위한 시비방법 실습|K|O
+8/7|10:00~12:00|고품질 생산을 위한 스마트팜 기초|K|L
+|13:00~18:00|물빠짐을 위한 배수로 조성 실습|K|O
+8/11|10:00~12:00|농작업 안전관리 (주요 안전사고 유형)|K|L
+|13:00~18:00|봄철 병해충 방제 실습|K|O
+8/13|10:00~12:00|스마트팜 모형 분해조립 실습|K|L
+|13:00~18:00|시기별 수분 관리 기술 실습|K|I
+8/14|10:00~11:00|농산물 유통 전략 (농가 유형에 맞는 유통 채널)|K|L
+|11:00~12:00|흑점병 방제 위한 식은가지 제거 실습|K|O
+|13:00~18:00|순관리를 위한 예비지 설정 실습|K|O
+8/18|10:00~11:00|과원 기반 조성을 위한 간벌 작업 실습|K|O
+|11:00~12:00|귀농인 농산업 비즈니스 모델 개발 (농업과 경영)|K|L
+|13:00~18:00|창가병 및 궤양병 방제위한 보르도액 활용 실습|K|O
+8/20|10:00~12:00|광합성 활성화를 위한 방풍수 제거 실습|K|O
+|13:00~18:00|물빠짐 개선을 위한 배수로 조성 실습|K|O
+8/21|10:00~12:00|귀농인 농산업 비즈니스 모델 개발 (목표설정)|K|L
+|13:00~18:00|저장을 위한 예조 및 예냉 실습|K|O
+8/25|10:00~12:00|귀농인 농산업 비즈니스 모델 개발 (1차 산업을 넘어선 농업)|K|L
+|13:00~18:00|신품종 고접갱신 실습|K|O
+8/27|10:00~11:00|귀농인 비즈니스 모델 개발 (4차산업혁명시대 비즈니스 모델)|K|L
+|11:00~12:00|사업계획서 작성 (작성 기초)|K|L
+|13:00~18:00|전지전정 실습|K|O
+8/28|10:00~12:00|사업계획서 작성 (작성 요령)|K|L
+|13:00~18:00|수세회복 위한 엽면시비 실습|K|O` },
+      { m: '9월', sum: '총 11회 / 75시간', rows: `
+9/1|10:00~12:00|사업계획서 작성 (작성 예시)|K|L
+|13:00~18:00|비파괴당도계 데이터 축적방법 실습|K|O
+9/3|10:00~12:00|사업계획서 작성 (작성 실습)|K|L
+|13:00~18:00|신품종 묘목 식재 실습|K|O
+9/4|10:00~11:00|사업계획서 작성 (작성 피드백)|K|L
+|11:00~12:00|수세회복 위한 엽면시비 실습|K|O
+|13:00~18:00|품종별 시비량 산정 실습|K|O
+9/8|10:00~12:00|미량요소 결핍 확인 및 공급 실습|K|O
+|13:00~18:00|지역별 발아 시기에 따른 엽면시비 실습|K|O
+9/10|10:00~12:00|창가병, 궤양병 방제위한 보르도액 방제 실습|K|O
+|13:00~18:00|방화해충 확인 및 엽면시비 실습|K|O
+9/11|10:00~12:00|하우스내 물관리 실습|K|O
+|13:00~18:00|과다 착화 나무의 적화 작업 실습|K|O
+9/15|10:00~12:00|하우스내 온습도관리 실습|K|O
+|13:00~18:00|토양 개선 위한 심경후 고토석회시비 실습|K|O
+9/17|10:00~12:00|곰팡이병 방제 실습|K|O
+|13:00~18:00|노지 봄철 전정 실습|K|O
+9/18|10:00~12:00|하우스내 적정 토양 습도 파악 및 유지 방법 실습|K|O
+|13:00~18:00|병해충 (응애, 깍지벌레 등) 방제 실습|K|O
+9/22|10:00~12:00|수세회복 위한 영양제 살포 (오메라) 실습|K|O
+|13:00~18:00|수세회복 위한 영양제 살포 (스테비아) 실습|K|O
+9/29|10:00~12:00|방화해충 (진딧물, 귤굴나방 등) 방제 실습|K|O
+|13:00~18:00|성목이식 이해와 실습|K|O` },
+      { m: '10월', sum: '총 11회 / 77시간', rows: `
+10/1|10:00~12:00|물빠짐 위한 배수로 조성 실습|K|O
+|13:00~18:00|만개에 따른 꽃따기 실습|K|O
+10/2|10:00~12:00|곰팡이병 방제 실습|K|O
+|13:00~18:00|계통별 농약 분류 (살충, 살균제 등) 실습|K|O
+10/6|10:00~12:00|우산식 지지대 설치 실습|K|O
+|13:00~18:00|토양수분 측정기 설치 및 관수 실습|K|O
+10/8|10:00~12:00|하우스내 온도관리 실습|K|O
+|13:00~18:00|자동 개폐기 보수관련 연결법 실습|K|O
+10/9|13:00~17:00|농업경영 관점의 영농기반 구축|K|O
+|17:00~18:00|동력분무기 보수 실습|K|O
+10/13|10:00~12:00|병해충 예찰 및 친환경 방제 실습|K|O
+|13:00~18:00|농사용 분전반 제작 실습|K|O
+10/15|10:00~12:00|노지감귤 스마트팜 데이터 관리 실습|K|O
+|13:00~18:00|만감류 스마트팜 데이터 관리 실습|K|O
+10/16|10:00~12:00|노지감귤 선도농가 견학 및 전정실습|K|O
+|13:00~18:00|만감류 선도농가 전정 실습|K|O
+10/20|10:00~12:00|피복재배 설치를 위한 다양한 준비작업|K|O
+|13:00~18:00|피복재 설치 및 관수 제어 실습|K|O
+10/22|10:00~12:00|영농기반 조성과 관리 (배수로 조성 등)|K|O
+|13:00~18:00|토양피복 (타이백) 설치 실습|K|O
+10/23|10:00~12:00|귀농인 비즈니스 모델 개발 (수익 구조와 손익분기점)|K|O
+|13:00~18:00|토양 피복 자재별 설치 및 특성 관리 실습|K|O` }
+    ]
+  };
+
+  const T = { K: ['김종우', '내부'], P: ['박광일', '외부'], H: ['김희찬', '외부'], M: ['문호진', '외부'] };
+  const PL = { L: '내부강의실', O: '외부실습장', I: '내부실습장' };
+
+  function parse(list) {
+    return list.map(function (mo) {
+      const days = [];
+      mo.rows.trim().split('\n').forEach(function (line) {
+        const p = line.split('|');
+        if (p[0]) days.push({ date: p[0], items: [] });
+        const t = T[p[3]];
+        days[days.length - 1].items.push({ time: p[1], subject: p[2], teacher: t[0], kind: t[1], place: PL[p[4]], placeCode: p[4] });
+      });
+      return { month: mo.m, summary: mo.sum, days: days };
+    });
+  }
+
+  return {
+    org: {
+      name: '주식회사 도라미 (도레미영농아카데미)',
+      ceo: '김종우',
+      address: '제주특별자치도 서귀포시 효돈로 95',
+      url: 'www.hallabong.info',
+      tel: '064-767-0878',
+      fax: '064-751-2265',
+      period: '2025년 ~ 2027년'
+    },
+    contacts: [
+      { role: '사업책임자', name: '김종우 대표', mobile: '010-3699-1473', email: 'hl4vl@daum.net' },
+      { role: '실무담당자', name: '김지현 대리', mobile: '010-5036-8127', email: 'jihyeon75@naver.com' }
+    ],
+    staff: [
+      { part: '총괄', name: '김종우', title: '대표', task: '교육기획 및 운영총괄', career: '23년', full: '상근', regular: '정규직', tel: '010-3699-1473' },
+      { part: '실무', name: '강창민', title: '팀장', task: '교육 운영 및 교육생 관리', career: '6년', full: '상근', regular: '비정규직', tel: '010-7172-2099' },
+      { part: '실무', name: '김지현', title: '대리', task: '사업비 및 e나라도움 관리', career: '3년', full: '비상근', regular: '비정규직', tel: '010-5036-8127' }
+    ],
+    programs: [
+      { key: 'long', badge: '2026 지정과정', name: '청년귀농 장기교육', who: '제주 귀농 희망 청년 · 청년농업인', desc: '농림축산식품부·농정원 지정 350시간 장기과정. 만감류 집중 현장실습과 정착 지원까지 이어집니다.', meta: '1기 2월 · 2기 6월 개강 / 기수당 5명', ready: true },
+      { key: 'adv', badge: '현장 기술', name: '첨단공동실습장 교육', who: '제주 과수(감귤·만감류) 재배 농업인', desc: '스마트팜·시설 재배 기술을 공동실습장에서 직접 다뤄 보는 재직 농업인 대상 기술 교육입니다.', meta: '세부 일정 추후 공지', ready: false },
+      { key: 'wpl', badge: '현장실습', name: 'WPL 현장실습교육', who: '영농 경력 초기 농업인 · 승계농', desc: '1급 농업마이스터 농장에서 현장교수와 함께 계절별 핵심 작업을 배우는 현장실습 과정입니다.', meta: '세부 일정 추후 공지', ready: false },
+      { key: 'short', badge: '단기 특강', name: '고품질 만감류 기술 특강', who: '제주 과수 영농인 누구나', desc: '전정, 타이백 피복, 병해충 방제, 비파괴 당도 관리 등 시기별 핵심 기술을 짧고 깊게 다룹니다.', meta: '시기별 수시 개설', ready: false }
+    ],
+    goals: [
+      { t: '생육 단계별 재배 기술', d: '감귤 및 만감류의 생장 전 과정을 현장에서 직접 체득합니다.' },
+      { t: '토양피복재배(타이백) 기술', d: '고품질 감귤 생산의 핵심인 피복재배 전반을 완벽히 이해합니다.' },
+      { t: '품종별 특성 비교 분석', d: '노지 및 하우스 감귤류 품종별 장단점 분석 능력을 기릅니다.' },
+      { t: '스마트팜 환경제어 역량', d: '온실 환경제어 모듈과 데이터 관리 실습으로 스마트팜 경영인을 양성합니다.' }
+    ],
+    cohorts: [
+      { id: 1, name: '1기', period: '2026. 2. 3 ~ 2026. 6. 2', hours: 350, recruit: 5, settle: 3, item: '만감류 (집중형 소품목 집중교육)', place: '제주특별자치도 서귀포시 효돈로 95 (주식회사 도라미 교육장 및 실습장)', farm: ['노지 600평 (하례조생 15년생)', '하우스 400평 (궁천조생 9년생)'] },
+      { id: 2, name: '2기', period: '2026. 6. 9 ~ 2026. 10. 16', hours: 350, recruit: 5, settle: 3, item: '만감류 (집중형 소품목 집중교육)', place: '제주특별자치도 서귀포시 효돈로 95 (주식회사 도라미 교육장 및 실습장)', farm: ['노지 500평 (유라조생 10년생)', '노지 300평 (유라조생 8년생)'] }
+    ],
+    curriculum: [
+      { area: '일반공통영역', subject: '온라인 필수 사전교육', detail: '귀농귀촌의 이해 및 지원정책, 농업농촌의 이해, 지역주민과의 융화와 갈등관리', min: '수료 필수', real: '사전 수료' },
+      { area: '진입단계영역', subject: '영농지역 및 품목 탐색', detail: '청년귀농을 위한 지역 탐색(4h), 품목 탐색(4h), 적합한 지역-품목 선택(5h)', min: 11, real: 13 },
+      { area: '진입단계영역', subject: '농업생산기초교육', detail: '농업기초기술(21h), 스마트팜 시설 및 기초기술(6h), 농업기계 안전 사용(10h), PLS 및 농약안전 사용(7h), 농작업 안전관리(12h)', min: 31, real: 56 },
+      { area: '진입단계영역', subject: '농업경영기초교육', detail: '농업경영 기초(10h), 농업 재무회계(8h), 농산물 유통 전략(5h), 전자상거래 및 온라인 마케팅(4h)', min: 18, real: 27 },
+      { area: '영농현장실습', subject: '집중형 품목특화 현장실습', detail: '만감류 전정, 적과, 시비, 병해충 방제, 스마트팜 데이터 관리, 타이백 피복 실습 등', min: 230, real: 230 },
+      { area: '정착단계영역', subject: '영농기반 마련', detail: '영농 기반 핵심 요소(2h), 청년귀농 영농기반 구축전략(2h), 농업경영 관점의 영농기반 구축(2h), 영농기반 조성과 관리(2h)', min: 4, real: 8 },
+      { area: '정착단계영역', subject: '농업 비즈니스 모델 구축', detail: '귀농인 농산업 비즈니스 모델 개발(8h), 사업계획서 작성(8h)', min: 11, real: 16 }
+    ],
+    schedule: { c1: parse(S.c1), c2: parse(S.c2) },
+    faculty: [
+      { name: '김종우', kind: '내부', org: '주식회사 도라미', title: '대표', grade: '1급 농업마이스터', tags: ['1급 농업마이스터', 'WPL 현장교수'], subjects: ['영농기반 마련 (4회 / 8h)', '영농지역 및 품목 탐색 (4회 / 8h)', '농업생산기초교육 (8회 / 16h)', '농업경영기초교육 (6회 / 12h)', '농업생산영농현장실습 (60회 / 220h)', '농업 비즈니스 모델 구축 (10회 / 16h)'], total: '총 92회 / 280시간', hours: 280 },
+      { name: '김희찬', kind: '외부', org: '대정귤향기', title: '대표', grade: '1급 농업마이스터', tags: ['1급 농업마이스터', 'WPL 현장교수'], subjects: ['농업생산기초교육 (3회 / 15h)', '농업경영기초교육 (2회 / 10h)'], total: '총 5회 / 25시간', hours: 25 },
+      { name: '문호진', kind: '외부', org: '정우농장', title: '대표', grade: '1급 농업마이스터', tags: ['1급 농업마이스터', 'WPL 현장교수'], subjects: ['농업경영기초교육 (2회 / 5h)', '농업생산영농현장실습 (2회 / 10h)'], total: '총 4회 / 15시간', hours: 15 },
+      { name: '박광일', kind: '외부', org: '만민농원', title: '대표', grade: '1급 농업마이스터', tags: ['1급 농업마이스터', 'WPL 현장교수'], subjects: ['농업생산기초교육 (5회 / 25h)', '영농지역 및 품목 탐색 (1회 / 5h)'], total: '총 6회 / 30시간', hours: 30 }
+    ],
+    facilities: [
+      { kind: '강의장', name: '일반강의실', size: '33㎡', cap: '15명 수용', qty: '1개', use: '이론 수업, 특별 강연, 단체 교육 및 개별 학습 공간', art: 'classroom' },
+      { kind: '실습장', name: '현장 실습장', size: '18,000㎡ 외', cap: '', qty: '1동', use: '만감류 재배, 전정, 피복, 스마트팜 연계 현장실습 교육장', art: 'orchard' },
+      { kind: '편의시설', name: '휴게실 등', size: '', cap: '', qty: '1개소', use: '교육생 휴식 및 수강생 간 네트워크 형성 커뮤니티 공간', art: 'lounge' },
+      { kind: '기타 시설', name: '수확후 저장관리 시설', size: '66㎡', cap: '', qty: '1동', use: '피복 자재 보관, 과실 예조/예냉 및 수확 후 저장 관리 실습', art: 'storage' }
+    ],
+    equipment: [
+      { cat: '스마트팜 실습 기자재', items: '복합환경제어 프로그램 1대', use: '온실 환경 제어 및 데이터 기반 재배 관리' },
+      { cat: '농기계 및 과원 관리 장비', items: '파쇄기 1대 · 운반기 1대 · 당도계 1대', use: '과원 정비 및 품질 관리 필수 장비' },
+      { cat: '강의 및 실습 지원 장비', items: '노트북 1대 · 빔 프로젝트 1대', use: '이론 교육 및 영상 활용' },
+      { cat: '실습 재배 및 품질 분석 장비', items: '간이 선과기 1대', use: '감귤 선별 실습 및 비파괴 당도 측정 데이터 축적' }
+    ],
+    targets: ['귀농 교육 수료자', '시설감귤 입문 과정 수료자', '청년농업인 과정 수료자', '제주 귀농 희망 청년'],
+    channels: [
+      '시설감귤 입문 및 청년농업인 과정 수료생 대상 직접 안내 문자 발송',
+      '농업교육포털 등록 및 기관 SNS 채널을 활용한 온라인 홍보',
+      '기관 방문 상담 및 농업 관련 행사 현장 홍보를 통한 면담'
+    ],
+    docEval: [
+      { item: '지원동기의 구체성', crit: ['지원동기가 구체적이고 명확하게 제시되어 있는가? (10점)'], pts: 10 },
+      { item: '신청서의 성실성', crit: ['신청서에 작성이 누락된 항목이 없는가? (10점)', '신청서 내용이 구체적이며 성실하게 작성되었는가? (10점)'], pts: 20 },
+      { item: '귀농 준비도', crit: ['활동경력 및 자격사항 등이 귀농 준비에 실질적 도움이 되는가? (10점)', '귀농을 위해 다양한 사전 교육을 수료했는가? (10점)'], pts: 20 },
+      { item: '학습계획의 구체성', crit: ['자기주도적 학습계획이 명확하고 세밀하게 작성되었는가? (10점)', '학습계획의 실현 가능성이 높은가? (10점)'], pts: 20 },
+      { item: '영농계획의 구체성', crit: ['영농 계획이 구체적이고 세부적으로 작성되었는가? (20점)', '영농 계획의 실현 가능성이 높은가? (10점)'], pts: 30 }
+    ],
+    grades: [
+      { g: '매우우수(A)', r: 100, a: 20, b: 10 },
+      { g: '우수(B)', r: 90, a: 18, b: 9 },
+      { g: '보통(C)', r: 80, a: 16, b: 8 },
+      { g: '미흡(D)', r: 70, a: 14, b: 7 },
+      { g: '매우미흡(E)', r: 60, a: 12, b: 6 }
+    ],
+    interview: [
+      { item: '농업에 대한 자세', pts: 30, crit: '농업에 대한 열정, 농업 기초 지식 수준, 영농 추진 의지 및 학습 의욕' },
+      { item: '영농정착 가능성', pts: 40, crit: '지역사회 참여의 적극성 및 개방성, 영농창업 의지, 영농창업 계획의 역량적·경제적 실현가능성, 영농 지속가능성 및 성장성' },
+      { item: '창업 역량', pts: 30, crit: '역량 개발 계획의 구체성, 온라인 플랫폼 활용 경험 및 마케팅 적극성' }
+    ],
+    kpi: [
+      { name: '고품질 감귤 생산 비율', target: '50%', unit: '이상', goal: '5명 중 3명 달성', how: '20그루를 선정해 나무당 10과를 휴대용 비파괴 선과기로 측정, 당도 12브릭스 이상·산도 1% 이하 비율을 산출합니다.', why: '고품질 브랜드 감귤 생산으로 고소득 기반 확보', ratio: 3 },
+      { name: '상품 점유율 확대', target: '30%', unit: '이상 확대', goal: '5명 중 2명 달성', how: '10그루를 선정해 나무에 달린 전량을 수기로 확인하고, 비상품 비율을 30% 이내로 통제합니다.', why: '철저한 병해충 방제와 재배관리로 품질 향상', ratio: 2 },
+      { name: '농업 관련 자격증 취득', target: '1개', unit: '이상 취득', goal: '5명 중 3명 달성', how: '유기농업기능사, 종자기능사 등 농업 관련 국가기술기능사 자격증 최종 취득 여부를 확인합니다.', why: '전문 지식을 갖춘 정예 농업인재 양성', ratio: 3 }
+    ],
+    galleryCats: ['현장실습', '이론교육', '스마트팜', '견학·행사'],
+    gallery: window.GALLERY_PHOTOS || [
+      { cat: '현장실습', title: '만감류(한라봉·레드향) 전지·전정 실습', date: '2026.03.20', art: 'orchard' },
+      { cat: '현장실습', title: '토양피복(타이백) 설치 실습', date: '2026.06.11', art: 'greenhouse' },
+      { cat: '현장실습', title: '보르도액 활용 궤양병 방제 실습', date: '2026.04.03', art: 'farmer' },
+      { cat: '현장실습', title: '만개에 따른 꽃따기 실습', date: '2026.05.15', art: 'fruit' },
+      { cat: '현장실습', title: '저장을 위한 예조·예냉 실습', date: '2026.04.09', art: 'storage' },
+      { cat: '스마트팜', title: '스마트팜 모형 분해조립 실습', date: '2026.03.31', art: 'smartfarm' },
+      { cat: '스마트팜', title: '비파괴 당도계 데이터 축적 실습', date: '2026.04.17', art: 'smartfarm' },
+      { cat: '이론교육', title: '청년귀농 영농기반 구축전략 강의', date: '2026.02.12', art: 'classroom' },
+      { cat: '이론교육', title: '사업계획서 작성 피드백', date: '2026.04.23', art: 'classroom' },
+      { cat: '견학·행사', title: '만감류 선도농가 견학 및 전정 실습', date: '2026.06.02', art: 'orchard' },
+      { cat: '견학·행사', title: '1기 교육생 휴게실 네트워킹', date: '2026.05.29', art: 'lounge' },
+      { cat: '견학·행사', title: '수료생 영농 학습조직 정기 모임', date: '2026.10.26', art: 'farmer' }
+    ],
+    notices: [
+      { cat: '모집', title: '2026년 청년귀농 장기교육 1기 교육생 모집 안내', date: '2026.01.05', body: '1기 과정(2026. 2. 3 ~ 6. 2, 350시간) 교육생 5명을 모집합니다. 모집요강과 신청서 서식을 확인한 뒤 온라인으로 접수해 주세요.' },
+      { cat: '안내', title: '온라인 필수 사전교육(일반공통영역) 수료 방법 안내', date: '2026.01.12', body: '귀농귀촌의 이해 및 지원정책, 농업농촌의 이해, 지역주민과의 융화와 갈등관리 과목은 입교 전 온라인으로 수료해야 합니다.' },
+      { cat: '선발', title: '1기 서류심사 및 면접심사 일정 안내', date: '2026.01.19', body: '서류심사(100점) 후 농정원 적격심사를 거쳐 면접심사(100점)를 진행합니다. 세부 일정은 개별 연락드립니다.' },
+      { cat: '모집', title: '2026년 청년귀농 장기교육 2기 교육생 모집 안내', date: '2026.05.04', body: '2기 과정(2026. 6. 9 ~ 10. 16, 350시간) 교육생 5명을 모집합니다.' },
+      { cat: '행사', title: '수료생 영농 학습조직 정기 모임 안내', date: '2026.10.26', body: '수료 후 전담 멘토와 함께하는 영농 학습조직을 운영합니다. 현장 애로사항을 함께 해결해요.' }
+    ],
+    faq: [
+      { q: '누가 교육을 받을 수 있나요?', a: '제주에서 감귤·만감류 등 과수를 재배하는 영농인이라면 누구나 과정에 맞춰 참여할 수 있습니다. 대표 과정인 청년귀농 장기교육은 귀농 교육 수료자, 시설감귤 입문 과정 수료자, 청년농업인 과정 수료자, 제주 귀농 희망 청년이 대상입니다.' },
+      { q: '이미 농사를 짓고 있는데 들을 만한 과정이 있나요?', a: '네. 첨단공동실습장 교육, WPL 현장실습교육, 고품질 만감류 기술 특강 등 재직 농업인을 위한 과정을 함께 운영합니다. 개설 일정은 공지사항에서 안내합니다.' },
+      { q: '교육 기간과 시간은 어떻게 되나요?', a: '기수별로 약 4개월, 총 350시간입니다. 1기는 2026년 2월 3일 ~ 6월 2일, 2기는 2026년 6월 9일 ~ 10월 16일에 운영합니다. 수업은 주로 오전 10시 ~ 12시, 오후 1시 ~ 6시에 진행합니다.' },
+      { q: '이론 수업과 실습 비중은 어떻게 되나요?', a: '전체 350시간 중 230시간이 만감류 영농현장실습입니다. 농정원 지침 최소시간(75시간)을 크게 웃도는 현장 중심 과정입니다.' },
+      { q: '수강료(자부담)가 있나요?', a: '국고 지원 과정으로 교육생 자부담금이 일부 있습니다. 정확한 금액은 모집요강에서 안내하며, 대표 전화 064-767-0878로도 문의하실 수 있습니다.' },
+      { q: '선발은 어떻게 진행되나요?', a: '서류심사(100점) → 농정원 적격심사 → 면접심사(100점)의 3단계로 진행됩니다. 김종우 대표, 박광일 마이스터, 문호진 마이스터가 심사위원으로 참여합니다.' },
+      { q: '사전에 받아야 하는 교육이 있나요?', a: '일반공통영역(귀농귀촌의 이해 및 지원정책, 농업농촌의 이해, 지역주민과의 융화와 갈등관리)을 온라인으로 사전 수료해야 합니다.' },
+      { q: '수료 후에도 지원을 받을 수 있나요?', a: '멘토 소유 농지 임대, 감귤 1,000kg 이상 직거래 판로 연계(총 2회), 개별 홈페이지 구축, 전담 멘토 학습조직, 스마트팜 보육사업 연계 컨설팅을 지원합니다.' },
+      { q: '교육은 어디에서 하나요?', a: '제주특별자치도 서귀포시 효돈로 95, 주식회사 도라미 교육장과 실습장에서 진행합니다. 일부 실습은 선도농가 등 외부 실습장에서 진행합니다.' }
+    ]
+  };
+})();
+
+/* 저작권 걱정 없는 일러스트 플레이스홀더 (실제 사진으로 교체할 자리)
+   사용: <div class="ph" data-art="orchard" data-label="감귤 과원 전경"></div> */
+window.ART = (function () {
+  function rnd(seed) { let s = seed; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+  const P = {
+    sky1: '#cfe6c8', sky2: '#f4efd9', far: '#7fa98a', hill1: '#5f9b4c', hill2: '#3f7d36', hill3: '#2b5e2a',
+    tree: '#2f6b2c', treeHi: '#4b8f3a', fruit: '#f29a1f', fruitHi: '#ffc35a', soil: '#8a6a43', white: '#ffffff', ink: '#1d3b22'
+  };
+  function trees(r, y0, y1, n, size, pal) {
+    let out = '';
+    for (let i = 0; i < n; i++) {
+      const row = Math.floor(i / (n / 4));
+      const y = y0 + (y1 - y0) * (row / 4) + r() * 8;
+      const x = (i % (n / 4)) * (1000 / (n / 4)) + r() * 30 + row * 18 - 20;
+      const s = size * (0.7 + row * 0.18);
+      out += `<ellipse cx="${x}" cy="${y + s * 0.95}" rx="${s * 0.9}" ry="${s * 0.22}" fill="#000" opacity=".12"/>`;
+      out += `<circle cx="${x}" cy="${y}" r="${s}" fill="${pal.tree}"/><circle cx="${x - s * 0.3}" cy="${y - s * 0.35}" r="${s * 0.55}" fill="${pal.treeHi}" opacity=".7"/>`;
+      for (let k = 0; k < 4; k++) out += `<circle cx="${x + (r() - 0.5) * s * 1.3}" cy="${y + (r() - 0.4) * s * 1.1}" r="${s * 0.13}" fill="${pal.fruit}"/>`;
+    }
+    return out;
+  }
+  function base(pal, id) {
+    return `<defs><linearGradient id="sk${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal.sky1}"/><stop offset="1" stop-color="${pal.sky2}"/></linearGradient></defs>
+<rect width="1000" height="600" fill="url(#sk${id})"/>`;
+  }
+  let uid = 0;
+  const scenes = {
+    orchard(pal) {
+      const r = rnd(7), id = ++uid;
+      return base(pal, id) + `<circle cx="790" cy="140" r="60" fill="${pal.fruitHi}" opacity=".55"/>
+<path d="M0 300 L260 170 Q330 130 400 165 L640 290 L1000 260 L1000 600 L0 600Z" fill="${pal.far}" opacity=".8"/>
+<path d="M0 360 Q250 290 520 340 T1000 320 L1000 600 L0 600Z" fill="${pal.hill1}"/>
+<path d="M0 430 Q300 370 600 420 T1000 400 L1000 600 L0 600Z" fill="${pal.hill2}"/>` + trees(r, 380, 560, 40, 34, pal);
+    },
+    greenhouse(pal) {
+      const id = ++uid; let arches = '';
+      for (let i = 0; i < 4; i++) { const x = 80 + i * 220; arches += `<path d="M${x} 470 L${x} 330 Q${x + 100} 210 ${x + 200} 330 L${x + 200} 470Z" fill="${pal.white}" opacity=".78" stroke="${pal.hill3}" stroke-width="3"/>` + [1, 2, 3].map(k => `<line x1="${x + k * 50}" y1="${k === 2 ? 268 : 290}" x2="${x + k * 50}" y2="470" stroke="${pal.hill3}" stroke-width="2" opacity=".5"/>`).join('') + `<circle cx="${x + 60}" cy="430" r="26" fill="${pal.tree}" opacity=".6"/><circle cx="${x + 140}" cy="430" r="26" fill="${pal.tree}" opacity=".6"/>`; }
+      return base(pal, id) + `<path d="M0 330 L300 210 Q360 180 420 210 L700 330Z" fill="${pal.far}" opacity=".7"/><rect y="440" width="1000" height="160" fill="${pal.hill2}"/>` + arches + `<rect y="470" width="1000" height="130" fill="${pal.hill3}"/>`;
+    },
+    fruit(pal) {
+      const id = ++uid;
+      const leaf = (x, y, rot, c) => `<path transform="translate(${x} ${y}) rotate(${rot})" d="M0 0 Q90 -70 200 0 Q90 70 0 0Z" fill="${c}"/><path transform="translate(${x} ${y}) rotate(${rot})" d="M0 0 L190 0" stroke="${pal.sky2}" stroke-width="3" opacity=".5"/>`;
+      const orange = (x, y, s) => `<circle cx="${x}" cy="${y}" r="${s}" fill="${pal.fruit}"/><circle cx="${x - s * .3}" cy="${y - s * .3}" r="${s * .35}" fill="${pal.fruitHi}" opacity=".8"/><circle cx="${x + s * .05}" cy="${y - s * .92}" r="${s * .1}" fill="${pal.hill3}"/>`;
+      return `<rect width="1000" height="600" fill="${pal.hill2}"/>` + leaf(80, 120, 20, pal.hill1) + leaf(620, 80, 150, pal.tree) + leaf(700, 520, -30, pal.hill1) + leaf(40, 480, -10, pal.tree) + leaf(820, 300, 200, pal.treeHi) + orange(420, 310, 140) + orange(640, 380, 95) + orange(270, 470, 70) + `<path d="M420 170 Q440 90 520 60" stroke="${pal.hill3}" stroke-width="10" fill="none"/>`;
+    },
+    classroom(pal) {
+      const id = ++uid; let desks = '';
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const x = 170 + j * 240 + i * 20, y = 380 + i * 70; desks += `<rect x="${x}" y="${y}" width="180" height="24" rx="6" fill="${pal.soil}"/><circle cx="${x + 90}" cy="${y - 26}" r="20" fill="${pal.hill3}" opacity=".85"/>`; }
+      return `<rect width="1000" height="600" fill="${pal.sky2}"/><rect y="460" width="1000" height="140" fill="${pal.sky1}"/>
+<rect x="250" y="70" width="500" height="230" rx="10" fill="${pal.hill3}"/><polyline points="290,250 380,210 460,225 540,160 640,180 710,120" fill="none" stroke="${pal.fruitHi}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="710" cy="120" r="12" fill="${pal.fruit}"/><rect x="60" y="80" width="140" height="190" rx="6" fill="${pal.sky1}" stroke="${pal.hill1}" stroke-width="6"/><line x1="130" y1="80" x2="130" y2="270" stroke="${pal.hill1}" stroke-width="6"/>` + desks;
+    },
+    lounge(pal) {
+      const id = ++uid;
+      return `<rect width="1000" height="600" fill="${pal.sky2}"/><rect y="430" width="1000" height="170" fill="${pal.sky1}"/>
+<rect x="90" y="80" width="300" height="220" rx="8" fill="${pal.far}" opacity=".5"/><path d="M90 300 Q240 180 390 300Z" fill="${pal.hill1}" opacity=".7"/>
+<rect x="430" y="340" width="420" height="110" rx="30" fill="${pal.hill2}"/><rect x="450" y="280" width="380" height="90" rx="26" fill="${pal.hill1}"/>
+<rect x="520" y="470" width="240" height="22" rx="8" fill="${pal.soil}"/><circle cx="580" cy="458" r="14" fill="${pal.fruit}"/><circle cx="612" cy="460" r="12" fill="${pal.fruit}"/>
+<rect x="880" y="300" width="60" height="150" rx="8" fill="${pal.soil}"/><circle cx="910" cy="260" r="70" fill="${pal.tree}"/><circle cx="890" cy="240" r="34" fill="${pal.treeHi}"/>`;
+    },
+    storage(pal) {
+      const id = ++uid; let crates = '';
+      for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { const x = 120 + i * 155, y = 450 - j * 95; if (j === 2 && (i === 0 || i === 4)) continue; crates += `<rect x="${x}" y="${y}" width="140" height="85" rx="6" fill="${pal.soil}"/><rect x="${x}" y="${y + 30}" width="140" height="8" fill="#000" opacity=".15"/>` + [0, 1, 2, 3].map(k => `<circle cx="${x + 22 + k * 32}" cy="${y + 4}" r="16" fill="${pal.fruit}"/>`).join(''); }
+      return `<rect width="1000" height="600" fill="${pal.sky1}"/><rect y="535" width="1000" height="65" fill="${pal.hill3}"/><rect x="40" y="40" width="920" height="40" rx="6" fill="${pal.hill2}" opacity=".35"/>` + crates;
+    },
+    farmer(pal) {
+      const r = rnd(3), id = ++uid;
+      return base(pal, id) + `<path d="M0 360 Q250 300 520 340 T1000 320 L1000 600 L0 600Z" fill="${pal.hill1}"/>` + trees(r, 360, 470, 24, 26, pal) +
+        `<path d="M410 600 Q420 430 500 410 Q580 430 590 600Z" fill="${pal.hill3}"/><circle cx="500" cy="350" r="52" fill="#d9a77a"/><ellipse cx="500" cy="305" rx="110" ry="22" fill="#e6c98a"/><path d="M445 305 Q500 230 555 305Z" fill="#e6c98a"/><rect x="560" y="470" width="90" height="70" rx="6" fill="${pal.soil}"/><circle cx="585" cy="470" r="14" fill="${pal.fruit}"/><circle cx="615" cy="468" r="14" fill="${pal.fruit}"/>`;
+    },
+    smartfarm(pal) {
+      const id = ++uid;
+      return `<rect width="1000" height="600" fill="${pal.hill3}"/><path d="M80 520 L80 300 Q300 120 520 300 L520 520Z" fill="${pal.white}" opacity=".12" stroke="${pal.treeHi}" stroke-width="4"/>
+<rect x="580" y="120" width="340" height="230" rx="16" fill="${pal.white}" opacity=".95"/><polyline points="610,300 670,260 730,280 790,200 850,220 890,170" fill="none" stroke="${pal.hill1}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="610" y="170" font-family="sans-serif" font-size="34" font-weight="700" fill="${pal.ink}">12.4 Brix</text><circle cx="230" cy="420" r="60" fill="${pal.tree}"/><circle cx="370" cy="420" r="60" fill="${pal.tree}"/>
+<circle cx="215" cy="410" r="12" fill="${pal.fruit}"/><circle cx="250" cy="440" r="12" fill="${pal.fruit}"/><circle cx="380" cy="400" r="12" fill="${pal.fruit}"/><circle cx="350" cy="440" r="12" fill="${pal.fruit}"/>
+<rect y="520" width="1000" height="80" fill="${pal.hill2}"/>`;
+    }
+  };
+  function svg(name, pal) {
+    const p = Object.assign({}, P, pal || {});
+    return `<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${(scenes[name] || scenes.orchard)(p)}</svg>`;
+  }
+  function avatar(name, pal) {
+    const p = Object.assign({}, P, pal || {});
+    return `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="200" height="200" fill="${p.sky1}"/><path d="M0 150 Q100 110 200 150 L200 200 L0 200Z" fill="${p.hill1}"/><circle cx="40" cy="140" r="18" fill="${p.tree}"/><circle cx="168" cy="135" r="22" fill="${p.tree}"/><circle cx="46" cy="134" r="4" fill="${p.fruit}"/><circle cx="160" cy="130" r="4" fill="${p.fruit}"/>
+<path d="M50 200 Q55 140 100 132 Q145 140 150 200Z" fill="${p.hill3}"/><circle cx="100" cy="98" r="32" fill="#d9a77a"/><ellipse cx="100" cy="72" rx="56" ry="11" fill="#e6c98a"/><path d="M72 72 Q100 36 128 72Z" fill="#e6c98a"/></svg>`;
+  }
+  function paint(root, pal) {
+    (root || document).querySelectorAll('[data-art]').forEach(function (el) {
+      if (el.dataset.painted) return;
+      el.insertAdjacentHTML('afterbegin', el.dataset.art === 'avatar' ? avatar(el.dataset.name, pal) : svg(el.dataset.art, pal));
+      if (el.dataset.label) el.insertAdjacentHTML('beforeend', '<span class="ph-tag">사진 교체 · ' + el.dataset.label + '</span>');
+      el.dataset.painted = '1';
+    });
+  }
+  return { svg: svg, avatar: avatar, paint: paint };
+})();
+
+/* 공통 렌더링 · 인터랙션 (A안/B안 공용) */
+(function () {
+  const A = window.ACADEMY;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ICON = {
+    arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    leaf: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15zM5 19l8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  window.ICON = ICON;
+
+  const R = {
+    programs: () => A.programs.map(p => `
+      <article class="prog ${p.ready ? 'is-ready' : ''}">
+        <span class="prog-badge">${esc(p.badge)}</span>
+        <h3>${esc(p.name)}</h3>
+        <p class="prog-who">대상 · ${esc(p.who)}</p>
+        <p>${esc(p.desc)}</p>
+        <div class="prog-foot"><span>${esc(p.meta)}</span>${p.ready ? `<a class="link-arrow" href="#program">자세히 ${ICON.arrow}</a>` : '<span class="prog-soon">내용 준비 중</span>'}</div>
+      </article>`).join(''),
+    goals: () => A.goals.map((g, i) => `<li class="goal"><span class="goal-ic">${ICON.leaf}</span><div><h4>${esc(g.t)}</h4><p>${esc(g.d)}</p></div></li>`).join(''),
+    cohorts: () => A.cohorts.map(c => `
+      <article class="cohort">
+        <div class="cohort-head"><span class="cohort-no">${c.name}</span><span class="cohort-hours"><b>${c.hours}</b>시간</span></div>
+        <dl class="cohort-dl">
+          <div><dt>교육 기간</dt><dd>${esc(c.period)}</dd></div>
+          <div><dt>모집 / 정착 목표</dt><dd>${c.recruit}명 모집 · ${c.settle}명 정착 목표</dd></div>
+          <div><dt>교육 품목</dt><dd>${esc(c.item)}</dd></div>
+          <div><dt>교육 장소</dt><dd>${esc(c.place)}</dd></div>
+        </dl>
+        <button class="btn btn-cohort" type="button" data-open-modal="${c.id}">${c.name} 과정 모집요강 보기 ${ICON.arrow}</button>
+      </article>`).join(''),
+    curriculum: () => {
+      let rows = '', last = '';
+      const span = {}; A.curriculum.forEach(c => span[c.area] = (span[c.area] || 0) + 1);
+      A.curriculum.forEach(c => {
+        const first = c.area !== last; last = c.area;
+        const hot = c.area === '영농현장실습';
+        rows += `<tr class="${hot ? 'is-hot' : ''}">${first ? `<th scope="rowgroup" rowspan="${span[c.area]}">${esc(c.area)}</th>` : ''}<td><b>${esc(c.subject)}</b><small>${esc(c.detail)}</small></td><td class="num">${esc(c.min)}</td><td class="num strong">${esc(c.real)}</td></tr>`;
+      });
+      return `<div class="tbl-wrap"><table class="tbl tbl-curr"><thead><tr><th>교육 영역</th><th>세부 교과목 / 구성</th><th class="num">최소시간(h)</th><th class="num">실제 배정(h)</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><th colspan="2">합계</th><td class="num">75</td><td class="num strong">350</td></tr></tfoot></table></div>`;
+    },
+    schedule: key => {
+      const list = A.schedule[key];
+      return `<div class="sch-tools"><label class="sch-search"><span class="sr">교과목 검색</span><input type="search" id="sch-q-${key}" placeholder="교과목·강사 검색 (예: 전정, 타이백, 박광일)" data-sch-search="${key}"></label>
+        <div class="sch-legend"><span class="pl pl-L">내부강의실</span><span class="pl pl-I">내부실습장</span><span class="pl pl-O">외부실습장</span></div></div>
+        <div class="acc-list" data-sch="${key}">` + list.map((mo, i) => `
+        <details class="acc" ${i === 0 ? 'open' : ''}>
+          <summary><span class="acc-m">${mo.month}</span><span class="acc-sum">${mo.summary}</span><span class="acc-ic">${ICON.plus}</span></summary>
+          <div class="tbl-wrap"><table class="tbl tbl-sch"><thead><tr><th>날짜</th><th>시간</th><th>교과목 및 세부 교육내용</th><th>강사</th><th>장소</th></tr></thead><tbody>` +
+        mo.days.map(d => d.items.map((it, j) => `<tr data-text="${esc(it.subject + ' ' + it.teacher + ' ' + it.place)}">${j === 0 ? `<th scope="row" rowspan="${d.items.length}" class="sch-date">${d.date}</th>` : ''}<td class="sch-time">${it.time}</td><td>${esc(it.subject)}</td><td class="sch-t">${it.teacher}<em>${it.kind}</em></td><td><span class="pl pl-${it.placeCode}">${it.place}</span></td></tr>`).join('')).join('') +
+        `</tbody></table></div></details>`).join('') + `<p class="sch-empty" hidden>검색 결과가 없습니다. 다른 단어로 찾아보세요.</p></div>`;
+    },
+    'schedule-c1': () => R.schedule('c1'),
+    'schedule-c2': () => R.schedule('c2'),
+    faculty: () => A.faculty.map(f => `
+      <article class="fac">
+        <div class="fac-photo ph" data-art="avatar" data-name="${f.name}" data-label="${f.name} 강사 사진"></div>
+        <div class="fac-body">
+          <div class="fac-top"><h3>${f.name}<span class="fac-kind">${f.kind}</span></h3><span class="fac-ok">${ICON.check} 그린대로 승인 완료</span></div>
+          <p class="fac-org">${esc(f.org)} / ${esc(f.title)}</p>
+          <div class="fac-tags">${f.tags.map(t => `<span>${t}</span>`).join('')}</div>
+          <ul class="fac-sub">${f.subjects.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+          <p class="fac-total">${f.total}</p>
+        </div>
+      </article>`).join(''),
+    facilities: () => A.facilities.map(f => `
+      <figure class="facil">
+        <div class="facil-img ph" data-art="${f.art}" data-label="${f.kind}"></div>
+        <figcaption><span class="facil-kind">${f.kind}</span><h4>${esc(f.name)}</h4>
+          <p class="facil-meta">${[f.size, f.cap, f.qty].filter(Boolean).join(' · ')}</p><p>${esc(f.use)}</p><span class="facil-own">자가보유</span></figcaption>
+      </figure>`).join(''),
+    equipment: () => A.equipment.map(e => `<li class="equip"><span class="equip-cat">${esc(e.cat)}</span><b>${esc(e.items)}</b><span class="equip-use">${esc(e.use)}</span></li>`).join(''),
+    targets: () => A.targets.map(t => `<li>${ICON.check}<span>${esc(t)}</span></li>`).join(''),
+    channels: () => A.channels.map(t => `<li>${esc(t)}</li>`).join(''),
+    'doc-eval': () => `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>평가항목</th><th>세부 평가기준</th><th class="num">배점</th></tr></thead><tbody>` +
+      A.docEval.map(e => `<tr><th scope="row">${e.item}</th><td><ul class="crit">${e.crit.map(c => `<li>${esc(c)}</li>`).join('')}</ul></td><td class="num strong">${e.pts}점</td></tr>`).join('') +
+      `</tbody><tfoot><tr><th colspan="2">합계</th><td class="num strong">100점</td></tr></tfoot></table></div>`,
+    grades: () => `<div class="tbl-wrap"><table class="tbl tbl-grade"><thead><tr><th>등급</th><th class="num">적용 비율</th><th class="num">20점 항목</th><th class="num">10점 항목</th></tr></thead><tbody>` +
+      A.grades.map(g => `<tr><th scope="row">${g.g}</th><td class="num"><span class="bar" style="--w:${g.r}%"></span>${g.r}%</td><td class="num">${g.a}점</td><td class="num">${g.b}점</td></tr>`).join('') + `</tbody></table></div>`,
+    interview: () => `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>평가지표</th><th class="num">배점</th><th>세부 평가항목</th></tr></thead><tbody>` +
+      A.interview.map(e => `<tr><th scope="row">${e.item}</th><td class="num strong">${e.pts}점</td><td>${esc(e.crit)}</td></tr>`).join('') +
+      `</tbody><tfoot><tr><th>합계</th><td class="num strong">100점</td><td>최종 합격자 대상 개별 참여 및 연계 안내</td></tr></tfoot></table></div>`,
+    kpi: () => A.kpi.map(k => `
+      <article class="kpi">
+        <h3>${esc(k.name)}</h3>
+        <p class="kpi-num"><b>${k.target}</b><span>${k.unit}</span></p>
+        <div class="kpi-people" aria-label="${k.goal}">${[0, 1, 2, 3, 4].map(i => `<i class="${i < k.ratio ? 'on' : ''}"></i>`).join('')}<span>${k.goal}</span></div>
+        <p class="kpi-how"><b>측정 방법</b>${esc(k.how)}</p>
+        <p class="kpi-why">${esc(k.why)}</p>
+      </article>`).join(''),
+    farms: () => `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>기수</th><th>임대 지원 농지</th><th>소재지</th><th>혜택 및 운용 조건</th></tr></thead><tbody>` +
+      A.cohorts.map(c => `<tr><th scope="row">${c.name} 지원</th><td><ul class="crit">${c.farm.map(f => `<li>${f}</li>`).join('')}</ul></td><td>제주특별자치도 서귀포시 신효동</td><td><ul class="crit"><li>멘토 소유 농지 임대 제공</li><li>농기계 공동사용 지원</li><li>멘티 재배경비 부담 및 수익 창출/매출 분담</li></ul></td></tr>`).join('') + `</tbody></table></div>`,
+    notices: () => A.notices.slice().reverse().map((n, i) => `
+      <details class="notice"><summary><span class="notice-cat">${n.cat}</span><span class="notice-title">${esc(n.title)}</span><time>${n.date}</time></summary><p>${esc(n.body)}</p></details>`).join(''),
+    faq: () => A.faq.map(f => `<details class="faq"><summary><span class="faq-q">Q</span><span>${esc(f.q)}</span><span class="acc-ic">${ICON.plus}</span></summary><p>${esc(f.a)}</p></details>`).join(''),
+    gallery: () => {
+      const cats = ['전체'].concat(A.galleryCats);
+      const count = c => c === '전체' ? A.gallery.length : A.gallery.filter(g => g.cat === c).length;
+      return `<div class="gal-filter" aria-label="사진 분류">${cats.map((c, i) => `<button type="button" class="${i === 0 ? 'on' : ''}" data-gal-cat="${c}">${c}<span>${count(c)}</span></button>`).join('')}</div>
+        <ul class="gal-grid">${A.gallery.map((g, i) => `<li class="gal-item" data-cat="${esc(g.cat)}"><button type="button" class="gal-btn" data-gal-open="${i}" aria-label="${esc(g.title)} 크게 보기">
+          ${g.src ? `<span class="gal-img"><img src="${esc(g.src)}" alt="${esc(g.title)}" loading="lazy"></span>` : `<span class="gal-img ph" data-art="${g.art || 'orchard'}" data-label="교육사진"></span>`}
+          <span class="gal-cap"><em>${esc(g.cat)}</em><b>${esc(g.title)}</b><time>${esc(g.date || '')}</time></span></button></li>`).join('')}</ul>`;
+    },
+    'org-table': () => {
+      const o = A.org;
+      const rows = [['기관명', o.name], ['대표자', o.ceo], ['소재지', o.address], ['대표 URL', o.url], ['대표 전화', o.tel], ['팩스', o.fax], ['교육 지정기간', o.period]];
+      return `<dl class="org-dl">${rows.map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`;
+    },
+    staff: () => `<div class="tbl-wrap"><table class="tbl tbl-staff"><thead><tr><th>구분</th><th>성명 / 직위</th><th>담당업무</th><th class="num">경력</th><th>근무 형태</th><th>연락처</th></tr></thead><tbody>` +
+      A.staff.map(s => `<tr><td><span class="chip">${s.part}</span></td><th scope="row">${s.name} ${s.title}</th><td>${s.task}</td><td class="num">${s.career}</td><td>${s.full} · ${s.regular}</td><td class="mono">${s.tel}</td></tr>`).join('') + `</tbody></table></div>`,
+    contacts: () => A.contacts.map(c => `<div class="contact"><span class="contact-role">${c.role}</span><b>${c.name}</b><span class="mono">${c.mobile}</span><span class="mono">${c.email}</span><button type="button" class="copy" data-copy="${c.mobile}">번호 복사</button></div>`).join('')
+  };
+
+  function render() {
+    $$('[data-render]').forEach(el => { const f = R[el.dataset.render]; if (f) el.innerHTML = f(); });
+  }
+
+  /* 탭 */
+  function tabs() {
+    $$('[data-tabs]').forEach(box => {
+      const btns = $$('[data-tab]', box).filter(b => b.closest('[data-tabs]') === box);
+      const panels = $$('[data-panel]', box).filter(p => p.closest('[data-tabs]') === box);
+      const show = key => {
+        btns.forEach(b => { const on = b.dataset.tab === key; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+        panels.forEach(p => p.hidden = p.dataset.panel !== key);
+      };
+      btns.forEach(b => { b.setAttribute('role', 'tab'); b.addEventListener('click', () => show(b.dataset.tab)); });
+      show((btns.find(b => b.classList.contains('on')) || btns[0]).dataset.tab);
+    });
+  }
+
+  /* 일정 검색 */
+  function search() {
+    $$('[data-sch-search]').forEach(inp => inp.addEventListener('input', () => {
+      const q = inp.value.trim().toLowerCase();
+      const box = $(`[data-sch="${inp.dataset.schSearch}"]`);
+      let any = 0;
+      $$('details.acc', box).forEach(d => {
+        let hit = 0;
+        $$('tbody tr', d).forEach(tr => { const m = !q || tr.dataset.text.toLowerCase().includes(q); tr.classList.toggle('dim', !m); if (m) hit++; });
+        if (q) d.open = hit > 0;
+        d.classList.toggle('no-hit', q && !hit);
+        any += hit;
+      });
+      $('.sch-empty', box).hidden = !(q && !any);
+    }));
+  }
+
+  /* 토스트 */
+  let tt;
+  function toast(msg) {
+    let t = $('#toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+  window.toast = toast;
+
+  /* 모달 (모집요강) */
+  function modal() {
+    const m = document.createElement('div');
+    m.className = 'modal'; m.hidden = true; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+    m.innerHTML = '<div class="modal-card"><button type="button" class="modal-x" aria-label="닫기">×</button><div class="modal-body"></div></div>';
+    document.body.appendChild(m);
+    const close = () => { m.hidden = true; document.body.classList.remove('no-scroll'); };
+    m.addEventListener('click', e => { if (e.target === m || e.target.closest('.modal-x') || e.target.closest('[data-close]')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-open-modal]'); if (!b) return;
+      const c = A.cohorts.find(x => String(x.id) === b.dataset.openModal);
+      const sch = A.schedule['c' + c.id];
+      $('.modal-body', m).innerHTML = `<p class="modal-eyebrow">2026년 청년귀농 장기교육</p><h3>${c.name} 과정 모집요강</h3>
+        <dl class="cohort-dl"><div><dt>교육 기간</dt><dd>${c.period} (${c.hours}시간)</dd></div><div><dt>모집 인원</dt><dd>${c.recruit}명 (정착 목표 ${c.settle}명)</dd></div>
+        <div><dt>교육 품목</dt><dd>${c.item}</dd></div><div><dt>모집 대상</dt><dd>${A.targets.join(', ')}</dd></div>
+        <div><dt>선발 절차</dt><dd>서류심사(100점) → 적격심사(농정원) → 면접심사(100점)</dd></div>
+        <div><dt>월별 일정</dt><dd>${sch.map(s => s.month + ' ' + s.summary.replace('총 ', '')).join(' · ')}</dd></div>
+        <div><dt>임대 지원 농지</dt><dd>${c.farm.join(', ')} · 서귀포시 신효동</dd></div>
+        <div><dt>문의</dt><dd>${A.org.tel} · 실무담당 ${A.contacts[1].name}</dd></div></dl>
+        <div class="modal-actions"><a class="btn btn-main" href="#apply" data-close data-pick="${c.id}">${c.name} 수강신청 ${ICON.arrow}</a><button type="button" class="btn btn-ghost" data-soon="신청서 서식">신청서 서식 받기</button></div>`;
+      m.hidden = false; document.body.classList.add('no-scroll'); $('.modal-x', m).focus();
+    });
+    document.addEventListener('click', e => {
+      const p = e.target.closest('[data-pick]'); if (!p) return;
+      const r = $(`#apply-form input[name="cohort"][value="${p.dataset.pick}"]`); if (r) r.checked = true;
+      close();
+    });
+  }
+
+  /* 폼 */
+  function forms() {
+    const f = $('#apply-form');
+    if (f) f.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      const d = new FormData(f);
+      const done = $('#apply-done');
+      $('[data-done-name]', done).textContent = d.get('name');
+      $('[data-done-cohort]', done).textContent = d.get('cohort') === '0' ? '재직 농업인 과정(관심 등록)' : d.get('cohort') + '기 청년귀농 장기교육';
+      f.hidden = true; done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    const back = $('#apply-again');
+    if (back) back.addEventListener('click', () => { f.reset(); f.hidden = false; $('#apply-done').hidden = true; });
+    const q = $('#inquiry-form');
+    if (q) q.addEventListener('submit', e => { e.preventDefault(); if (!q.checkValidity()) { q.reportValidity(); return; } q.reset(); toast('문의가 접수되었습니다. (시안 화면 · 실제 전송은 연동 후 동작)'); });
+  }
+
+  function misc() {
+    document.addEventListener('click', e => {
+      const s = e.target.closest('[data-soon]');
+      if (s) { e.preventDefault(); toast(s.dataset.soon + ' 파일은 준비 중입니다. 파일을 받으면 연결해 드릴게요.'); }
+      const c = e.target.closest('[data-copy]');
+      if (c) {
+        const v = c.dataset.copy;
+        const ok = () => toast(v + ' 복사했습니다.');
+        try { navigator.clipboard.writeText(v).then(ok, () => toast(v)); } catch (_) { toast(v); }
+      }
+      const t = e.target.closest('[data-nav-toggle]');
+      if (t) document.body.classList.toggle('nav-open');
+      else if (e.target.closest('.nav a')) document.body.classList.remove('nav-open');
+    });
+    // 현재 섹션 표시
+    const links = $$('.nav a[href^="#"]');
+    if ('IntersectionObserver' in window && links.length) {
+      const io = new IntersectionObserver(es => es.forEach(en => {
+        if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+      }), { rootMargin: '-45% 0px -50% 0px' });
+      links.forEach(a => { const s = $(a.getAttribute('href')); if (s) io.observe(s); });
+    }
+    const y = $('[data-year]'); if (y) y.textContent = '2026';
+  }
+
+  /* 교육사진 갤러리 */
+  function gallery(pal) {
+    const box = $('[data-render="gallery"]'); if (!box) return;
+    box.addEventListener('click', e => {
+      const b = e.target.closest('[data-gal-cat]'); if (!b) return;
+      $$('[data-gal-cat]', box).forEach(x => x.classList.toggle('on', x === b));
+      $$('.gal-item', box).forEach(li => li.hidden = !(b.dataset.galCat === '전체' || li.dataset.cat === b.dataset.galCat));
+    });
+    const lb = document.createElement('div');
+    lb.className = 'lightbox'; lb.hidden = true; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', '교육사진 크게 보기');
+    lb.innerHTML = '<button type="button" class="lb-x" aria-label="닫기">×</button><button type="button" class="lb-nav lb-prev" aria-label="이전 사진">‹</button><figure class="lb-fig"><div class="lb-img"></div><figcaption></figcaption></figure><button type="button" class="lb-nav lb-next" aria-label="다음 사진">›</button>';
+    document.body.appendChild(lb);
+    let cur = 0;
+    const visible = () => $$('.gal-item', box).filter(li => !li.hidden).map(li => +$('[data-gal-open]', li).dataset.galOpen);
+    const show = i => {
+      cur = i; const g = A.gallery[i];
+      $('.lb-img', lb).innerHTML = g.src ? `<img src="${esc(g.src)}" alt="${esc(g.title)}">` : `<div class="ph" data-art="${g.art || 'orchard'}" data-label="교육사진"></div>`;
+      window.ART.paint(lb, pal);
+      const v = visible();
+      $('figcaption', lb).innerHTML = `<em>${esc(g.cat)}</em><b>${esc(g.title)}</b><span>${esc(g.date || '')} · ${v.indexOf(i) + 1} / ${v.length}</span>`;
+      lb.hidden = false; document.body.classList.add('no-scroll');
+    };
+    const step = d => { const v = visible(); const k = v.indexOf(cur); show(v[(k + d + v.length) % v.length]); };
+    const close = () => { lb.hidden = true; document.body.classList.remove('no-scroll'); };
+    box.addEventListener('click', e => { const b = e.target.closest('[data-gal-open]'); if (b) { show(+b.dataset.galOpen); $('.lb-x', lb).focus(); } });
+    lb.addEventListener('click', e => {
+      if (e.target.closest('.lb-prev')) step(-1); else if (e.target.closest('.lb-next')) step(1);
+      else if (e.target === lb || e.target.closest('.lb-x')) close();
+    });
+    document.addEventListener('keydown', e => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1);
+    });
+  }
+
+  window.APP_INIT = function (pal) {
+    render(); window.ART.paint(document, pal); gallery(pal); tabs(); search(); modal(); forms(); misc();
+  };
+})();
+
+window.APP_INIT({sky1:'#d8efc9',sky2:'#fbf6dc',far:'#86b98a',hill1:'#58b03f',hill2:'#3a962f',hill3:'#1f6b22',tree:'#2b7f2a',treeHi:'#52a83c'});
+</script>
+</body>
+</html>
